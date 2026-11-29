@@ -89,7 +89,7 @@ Stylus also casts JavaScript values to their Stylus equivalents when possible. H
 .define('families', ['Helvetica Neue', 'Helvetica', 'sans-serif'])
 ```
 
-Note: In default, The JavaScript object variable will coerce to a tuple-array-like expression. For example `{ foo: 'bar', bar: 'baz' }` would become the expression `(foo 'bar') (bar 'baz')`. If you want to get a [hash object](https://stylus-lang.com/docs/hashes.html) return, please set `raw` to `true`.
+Note: In default, The JavaScript object variable will coerce to a tuple-array-like expression. For example `{ foo: 'bar', bar: 'baz' }` would become the expression `(foo 'bar') (bar 'baz')`. If you want to get a [hash object](/docs/hashes) return, please set `raw` to `true`.
 
 These same rules apply to return values in js functions as well:
 
@@ -203,7 +203,7 @@ stylus('@import "a"; @import "b"')
 
 // => ['a.styl', 'b.styl']
 ```
-See also [--deps CLI flag](https://stylus-lang.com/docs/executable.html#list-dependencies).
+See also [--deps CLI flag](/docs/executable#list-dependencies).
 
 ## stylus.resolver([options])
 
@@ -217,7 +217,7 @@ stylus(str)
   });
 ```
 
-See also [--resolve-url CLI flag](https://stylus-lang.com/docs/executable.html#resolving-relative-urls-inside-imports).
+See also [--resolve-url CLI flag](/docs/executable#resolving-relative-urls-inside-imports).
 
 Options:
 

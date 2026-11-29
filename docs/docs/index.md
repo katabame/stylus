@@ -117,12 +117,12 @@ So get the binaries for your platform and make sure that they also include npm, 
 Now, type in your terminal:
 
 ```bash
-$ npm install stylus -g
+$ npm install @katabame/stylus -g
 ```
 
 If you want an expressive css language for nodejs with these
 features or the features listed below, head over to 
-[GitHub](https://github.com/stylus/stylus)
+[GitHub](https://github.com/katabame/stylus)
 for more information.
 
 

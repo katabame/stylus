@@ -24,7 +24,7 @@ hero:
       link: /docs/compare
     - theme: alt
       text: View on GitHub
-      link: https://github.com/stylus/stylus
+      link: https://github.com/katabame/stylus
 
 features:
   - title: Born for Node.js

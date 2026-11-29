@@ -64,10 +64,10 @@ A bug report details a _demonstrable problem_ that is found within the code of t
 Guideline for bug reports include:
 
 1. **Validate your HTML** - Ensure that the problem you discovered isn't caused by an error in your browser.
-2. **Use [GitHub Issue](https://github.com/stylus/stylus/issues) Search** - Try searching the issues to see if there is an existing report of your bug, and if you'd find it, you could bump it by adding your test case there. If an issue exists, subscribe to the issue to get the latest updates.
+2. **Use [GitHub Issue](https://github.com/katabame/stylus/issues) Search** - Try searching the issues to see if there is an existing report of your bug, and if you'd find it, you could bump it by adding your test case there. If an issue exists, subscribe to the issue to get the latest updates.
 3. **Check if the issue has been fixed** - make sure to reproduce the bug using the latest `master` repository.
 
-If you found an error, typo, or any other flaw in the project, please report it using [GitHub Issues](https://github.com/stylus/stylus/issues). When it comes to bugs, the more details you provide, the easier it is to reproduce the issue and the faster it could be fixed.
+If you found an error, typo, or any other flaw in the project, please report it using [GitHub Issues](https://github.com/katabame/stylus/issues). When it comes to bugs, the more details you provide, the easier it is to reproduce the issue and the faster it could be fixed.
 
 The best case would be if you'd provide a minimal reproducible test case illustrating a bug. For most cases just a code snippet would be enough, for more complex cases you can create gists or even test repos on GitHub — we would be glad to look into any problems you'll have with Stylus.
 
@@ -86,7 +86,7 @@ We use several labels to help organize and identify issues. Check out the follow
 - `help wanted`
 - `good first issue`
 
-For a complete look at our labels, see the [project labels page](https://github.com/stylus/stylus/labels).
+For a complete look at our labels, see the [project labels page](https://github.com/katabame/stylus/labels).
 
 ## Proposing features
 

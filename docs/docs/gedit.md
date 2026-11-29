@@ -16,13 +16,13 @@ This is a start and provides a basic [language spec](https://live.gnome.org/Gedi
 Download `styl.lang` to your local `language-specs` folder:
 
 ```bash
-mkdir -p ~/.local/share/gtksourceview-2.0/language-specs/ && wget https://raw.github.com/stylus/stylus/master/editors/gedit/styl.lang -O ~/.local/share/gtksourceview-2.0/language-specs/styl.lang
+mkdir -p ~/.local/share/gtksourceview-2.0/language-specs/ && wget https://raw.githubusercontent.com/katabame/stylus/main/editors/gedit/styl.lang -O ~/.local/share/gtksourceview-2.0/language-specs/styl.lang
 ```
 
 For gtksourceview 3.0 (gedit 3.0), user:
  
 ```bash
-mkdir -p ~/.local/share/gtksourceview-3.0/language-specs/ && wget https://raw.github.com/stylus/stylus/master/editors/gedit/styl.lang -O ~/.local/share/gtksourceview-3.0/language-specs/styl.lang
+mkdir -p ~/.local/share/gtksourceview-3.0/language-specs/ && wget https://raw.githubusercontent.com/katabame/stylus/main/editors/gedit/styl.lang -O ~/.local/share/gtksourceview-3.0/language-specs/styl.lang
 ```
 
 Update the MIME database and enjoy Stylus syntax in gedit!
