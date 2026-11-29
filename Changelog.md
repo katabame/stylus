@@ -1,4 +1,4 @@
-Unreleased
+0.5.2 / 2026-11-29
 ===================
   * fix: `deps()` failed with `Cannot read properties of undefined (reading 'nodeName')` on at-rules without a block, e.g. `@layer a, b;` or `@custom-media`. Bundlers resolving dependencies with it (Parcel) hung on such files
   * fix: one-line blocks starting with an at-rule, e.g. `@layer base { @import 'a'; }` or `@container (width > 40em) { @layer wide; }`, were parsed as selector interpolation and failed
