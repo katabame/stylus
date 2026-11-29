@@ -1,0 +1,46 @@
+@layer base {
+  .a {
+    color: #f00;
+  }
+  .b {
+    color: #008000;
+  }
+  .c {
+    color: #00f;
+  }
+}
+@container (width > 40em) {
+  @layer wide;
+}
+@scope (.card) {
+  @layer card;
+}
+@layer a {
+  @layer b {
+    .x {
+      color: #f00;
+    }
+  }
+}
+@layer fonts {
+  @font-face {
+    font-family: x;
+  }
+}
+@media print {
+  .y {
+    color: #f00;
+  }
+}
+.a-z {
+  color: #f00;
+}
+@media print {
+  @layer print-a, print-b;
+}
+@supports (display: grid) {
+  @layer grid;
+}
+@media screen {
+  @custom-selector :--heading h1, h2;
+}
