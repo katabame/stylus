@@ -1,3 +1,9 @@
+Unreleased
+===================
+  * fix: `deps()` failed with `Cannot read properties of undefined (reading 'nodeName')` on at-rules without a block, e.g. `@layer a, b;` or `@custom-media`. Bundlers resolving dependencies with it (Parcel) hung on such files
+  * fix: one-line blocks starting with an at-rule, e.g. `@layer base { @import 'a'; }` or `@container (width > 40em) { @layer wide; }`, were parsed as selector interpolation and failed
+  * fix: `@media`, `@supports`... containing only at-rule statements, e.g. `@media print { @layer a, b; }`, were dropped from the output
+
 0.5.1 / 2026-11-27
 ===================
   * fix: CSS math functions with arguments the browser has to resolve (e.g. `min(92vw, 50vh)`) were computed by Stylus when the built-in functions had been parsed before with another file name, as bundlers do while collecting dependencies (Parcel). Built-in functions are now recognized regardless of the parse cache
