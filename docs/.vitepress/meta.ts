@@ -15,10 +15,9 @@ export const ogUrl = 'https://www.stylus-lang.com/'
 export const ogImage = `${ogUrl}og.png`
 
 /* GitHub and social links */
-export const github = 'https://github.com/stylus/stylus'
-export const releases = 'https://github.com/stylus/stylus/releases'
-export const contributing = 'https://github.com/stylus/stylus/blob/dev/Contributing.md'
-export const twitter = 'https://www.twitter.com/s_chenlei'
+export const github = 'https://github.com/katabame/stylus'
+export const releases = 'https://github.com/katabame/stylus/releases'
+export const contributing = 'https://github.com/katabame/stylus/blob/main/Contributing.md'
 
 /* Avatar/Image/Sponsors servers */
 export const preconnectLinks = [googleapis, gstatic]

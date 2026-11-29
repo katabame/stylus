@@ -12,15 +12,15 @@ Now, type in your terminal:
 
 ```bash
 # npm
-$ npm install stylus -g
+$ npm install @katabame/stylus -g
 
 # pnpm
-$ pnpm add -g stylus
+$ pnpm add -g @katabame/stylus
 ```
 
 If you want an expressive css language for nodejs with these
 features or the features listed below, head over to 
-[GitHub](https://github.com/stylus/stylus)
+[GitHub](https://github.com/katabame/stylus)
 for more information.
 
 ## Stylus cli

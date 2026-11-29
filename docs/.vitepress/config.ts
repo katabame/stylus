@@ -7,7 +7,6 @@ import {
   ogImage,
   ogUrl,
   releases,
-  twitter,
   stylusDescription,
   stylusName,
 } from './meta'
@@ -54,8 +53,8 @@ export default defineConfig({
     logo: '/logo.svg',
 
     editLink: {
-      repo: 'stylus/stylus',
-      branch: 'dev',
+      repo: 'katabame/stylus',
+      branch: 'main',
       dir: 'docs',
       text: 'Suggest changes to this page',
     },
@@ -75,7 +74,6 @@ export default defineConfig({
     },
 
     socialLinks: [
-      { icon: 'twitter', link: twitter },
       { icon: 'github', link: github },
     ],
 
