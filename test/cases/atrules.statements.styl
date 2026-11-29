@@ -1,0 +1,20 @@
+// at-rules in one-line blocks
+@layer base { @import 'a'; }
+@container (width > 40em) { @layer wide; }
+@scope (.card) { @layer card; }
+@layer a { @layer b { .x { color: red } } }
+@layer fonts { @font-face { font-family: x } }
+.y { @media print { color: red } }
+
+// interpolation is still supported
+name = 'z'
+.a-{name} { color: red }
+
+// at-rules containing only statements
+@media print
+  @layer print-a, print-b
+
+@supports (display: grid) { @layer grid; }
+
+@media screen
+  @custom-selector :--heading h1, h2

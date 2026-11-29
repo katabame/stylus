@@ -1,0 +1,16 @@
+@layer reset, base
+@custom-media --narrow (width < 40em);
+
+@layer reset
+  @import 'layer/a'
+
+.x
+  @layer inner, outer
+
+@media print
+  @layer print-a, print-b
+  @import 'layer/b'
+
+@layer base { @import 'layer/c'; }
+@layer late;
+@supports (display: grid) { @layer grid; @import 'layer/d'; }

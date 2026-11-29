@@ -1,0 +1,4 @@
+test/deps-resolver/layer/a.styl
+test/deps-resolver/layer/b.styl
+test/deps-resolver/layer/c.styl
+test/deps-resolver/layer/d.styl
