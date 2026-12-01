@@ -1,0 +1,10 @@
+.data {
+  png: url("data:image/png;base64,iVBORw0KGgo=");
+  svg: url("data:image/svg+xml;base64,ab+c/d==") no-repeat, url("data:a;b") center;
+  encoded: url("data:image/svg+xml;charset=utf8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%3E%3C/svg%3E");
+  quoted: url("data:image/svg+xml;utf8,<svg></svg>");
+}
+.css {
+  background: url("data:image/png;base64,iVBORw0KGgo=");
+  color: #f00;
+}

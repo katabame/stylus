@@ -1,6 +1,7 @@
 Unreleased
 ===================
   * fix: strings containing escaped quotes, e.g. `content: "\""` or `[title='it\'s']`, failed to parse
+  * fix: unquoted data URIs, e.g. `url(data:image/png;base64,...)` or `url(data:image/svg+xml;...)`, failed to parse
 
 0.5.2 / 2026-11-29
 ===================
