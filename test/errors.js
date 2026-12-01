@@ -14,7 +14,9 @@ var cases = {
   'missing right-hand operand of +': ['.a\n  b: 1 +\n', 'missing right-hand operand'],
   'missing left-hand operand of &&': ['body\n  one foo\n  t && bar\n', 'missing left-hand operand'],
   'missing left-hand operand of =': ['a {  = 24px\n', 'missing left-hand operand'],
-  'unclosed attribute selector at the end': ['a.button\ninput[typ', '']
+  'unclosed attribute selector at the end': ['a.button\ninput[typ', ''],
+  // not joined to the value of `color`
+  'selector indented below a property': ['.a\n  color: red\n    .b\n      color: blue\n', 'unexpected "indent"']
 };
 
 describe('errors', function () {

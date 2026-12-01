@@ -1,0 +1,27 @@
+.areas {
+  grid-template-areas: "header header" "sidebar main";
+  color: #f00;
+}
+.columns {
+  grid-template-columns: [full-start] 1fr [content-start] 2fr [full-end];
+  background: url("http://example.com/a.png") no-repeat;
+  --shadow: 0 1px 2px #f00 0 2px 4px #00f;
+  --empty: ;
+  color: #f00;
+}
+.last {
+  margin: 1px;
+}
+.continued {
+  margin: 1px 2px;
+  grid-template-areas: "header header" "sidebar main" "footer footer";
+  padding: 1px 2px;
+}
+/*
+  foo:
+    bar
+    baz;
+*/
+.after {
+  padding: 0;
+}
