@@ -1,4 +1,4 @@
-Unreleased
+0.5.3 / 2026-12-01
 ===================
   * fix: in the indented syntax, a value on the lines following `property:` (e.g. `grid-template-areas:` with one line per row, or `--shadow:` with values not separated by commas) was silently dropped with its declaration. Comment lines within such values are ignored, and `foo:` lines within `/* */` comments are no longer joined
   * fix: in the indented syntax, a value continued on more indented lines, e.g. `margin: 1px` followed by `2px`, failed with `unexpected "indent"`. Lines followed by more indented ones (a selector indented by mistake) still fail. Properties without a colon (`margin 1px`) can't be told apart from selectors and are unchanged
