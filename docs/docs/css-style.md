@@ -109,3 +109,33 @@ body a { color: main-color; &:hover { color: main-hover-color; }}
 There are a few caveats to this rule: since the two styles may be mixed and matched, some indentation rules still apply. So although not _every_ plain-CSS stylesheet will work with zero modification, this feature allows those who prefer CSS syntax to continue doing so while leveraging Stylus' other powerful features.
  
 
+
+## Multi-line values
+
+A value can span several lines. In the indented syntax, continue it on the lines following `property:`, indented more than the property (the property needs a colon, else it would be a selector); in the CSS syntax, end it with `;`:
+
+```stylus
+.layout
+  grid-template-areas:
+    "header header"
+    // the second row
+    "sidebar main"
+
+.layout
+  grid-template-areas: "header header"
+    "sidebar main"
+
+.layout {
+  grid-template-areas:
+    "header header"
+    "sidebar main";
+}
+```
+
+All compile to:
+
+```css
+.layout {
+  grid-template-areas: "header header" "sidebar main";
+}
+```

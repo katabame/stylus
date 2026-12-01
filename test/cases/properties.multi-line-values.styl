@@ -1,0 +1,41 @@
+.areas
+  grid-template-areas:
+    "header header"
+    "sidebar main"
+  color: red
+
+.columns
+  grid-template-columns:
+    [full-start] 1fr
+    // content
+    [content-start] 2fr // main column
+    [full-end]
+  background:
+    url(http://example.com/a.png)
+    no-repeat
+  --shadow:
+    0 1px 2px red
+    0 2px 4px blue
+  --empty:
+  color: red
+
+.last
+  margin:
+    1px
+
+.continued
+  margin: 1px
+    2px
+  grid-template-areas: "header header"
+    "sidebar main" // second row
+    "footer footer"
+  padding: 1px \
+    2px
+
+/*
+  foo:
+    bar
+    baz;
+*/
+.after
+  padding: 0

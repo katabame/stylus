@@ -1,0 +1,14 @@
+.quotes {
+  content: "\"";
+  quote: '\'(';
+  backslash: "a\\";
+  mixed: "\201C" 'it\'s';
+  concat: 'x\"y';
+}
+a[title="\"x\""] {
+  color: #f00;
+}
+.css {
+  content: "\"";
+  color: #f00;
+}
