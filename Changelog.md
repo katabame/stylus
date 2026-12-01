@@ -1,3 +1,7 @@
+Unreleased
+===================
+  * fix: strings containing escaped quotes, e.g. `content: "\""` or `[title='it\'s']`, failed to parse
+
 0.5.2 / 2026-11-29
 ===================
   * fix: `deps()` failed with `Cannot read properties of undefined (reading 'nodeName')` on at-rules without a block, e.g. `@layer a, b;` or `@custom-media`. Bundlers resolving dependencies with it (Parcel) hung on such files
