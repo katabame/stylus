@@ -1,0 +1,22 @@
+.subscript {
+  --a: 1px;
+  --b: 10%;
+  --c: 2px;
+  --fn: 2;
+  --fn-nested: 'c';
+}
+.circle-0 {
+  --x: 10%;
+  --size: 60px;
+}
+.circle-1 {
+  --x: 40%;
+  --size: 120px;
+}
+.raw {
+  --grid: [a] 1fr [b];
+  --json: [1, 2];
+  --dim: 1fr[a];
+  --mixed: l[0] [a];
+  --nested: [a][b];
+}

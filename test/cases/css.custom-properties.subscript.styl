@@ -1,0 +1,23 @@
+l = (1px 2px)
+c = (25% 80px) (10% 20px)
+circles = (10% 20% 30px) (40% 50% 60px)
+
+.subscript
+  --a: l[0]
+  --b: c[1][0]
+  --c: l[0] + 1
+  --fn: range(1, 3)[1]
+  --fn-nested: split(' ', 'a b c')[2]
+
+for circle, i in circles
+  .circle-{i}
+    --x: circle[0]
+    --size: circle[2] * 2
+
+// kept as is
+.raw
+  --grid: [a] 1fr [b]
+  --json: [1, 2]
+  --dim: 1fr[a]
+  --mixed: l[0] [a]
+  --nested: [a][b]

@@ -1,3 +1,7 @@
+Unreleased
+===================
+  * fix: subscripts in custom property values (`--x: list[0]`, `--y: c[1][0]`, `--z: fn()[0]`) are evaluated again, as in upstream Stylus; they were kept as is since 0.2.0. Other brackets (`--grid: [a] 1fr [b]`, `--list: [1, 2]`) are still kept as is, but a `[` right after an identifier is now a subscript: write `--sel: unquote('a[href]')` to keep such a value
+
 0.5.3 / 2026-12-01
 ===================
   * fix: in the indented syntax, a value on the lines following `property:` (e.g. `grid-template-areas:` with one line per row, or `--shadow:` with values not separated by commas) was silently dropped with its declaration. Comment lines within such values are ignored, and `foo:` lines within `/* */` comments are no longer joined
