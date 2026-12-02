@@ -1,3 +1,5 @@
+require('chai').should();
+
 var stylus = require('../../')
   , fs = require('fs');
 
@@ -44,6 +46,25 @@ describe('middleware', function() {
         } finally {
           fs.unlinkSync(outside + '.styl');
           if (fs.existsSync(outside + '.css')) fs.unlinkSync(outside + '.css');
+        }
+        done();
+      });
+    });
+
+    it('compiles files in directories whose name contains .css', function(done){
+      var dir = fs.mkdtempSync(require('path').join(require('os').tmpdir(), 'stylus-mw-'))
+        , req = { method: 'GET', url: '/my.css-dir/a.css' };
+      fs.mkdirSync(dir + '/my.css-dir');
+      fs.writeFileSync(dir + '/my.css-dir/a.styl', 'body\n  color: #000\n');
+      stylus.middleware({
+        src: dir,
+        dest: dir
+      })(req, res, function(err) {
+        try {
+          (null == err).should.be.true;
+          fs.readFileSync(dir + '/my.css-dir/a.css', 'utf8').should.contain('color: #000');
+        } finally {
+          fs.rmSync(dir, { recursive: true, force: true });
         }
         done();
       });
