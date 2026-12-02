@@ -1,6 +1,7 @@
 Unreleased
 ===================
   * fix: units of CSS Values 4 (`cqi`, `cqw`... `lh`, `rlh`, `cap`, `ic`, `rex`, `rch`, `rcap`, `ric`, `Q`) after a parenthesized expression were output with a space: `(n)cqi` was `3 cqi`
+  * fix: `null` values of `json()` files were empty objects with `{ hash: true }` (`typeof()` was `'object'`), and didn't define their variable without it
 
 0.6.0 / 2026-12-02
 ===================
