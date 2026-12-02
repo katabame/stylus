@@ -1,4 +1,4 @@
-Unreleased
+0.5.5 / 2026-12-02
 ===================
   * perf: the preprocessing of the source was quadratic in its size: compiling a 40,000-line file took 2.3s, 1.6s of it before parsing, now 0.7s in all
   * perf: faster compilation of any file (~10–15%): visit method and node names are cached, fewer strings are built while lexing and clamping colors
