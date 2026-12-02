@@ -57,7 +57,8 @@ describe('cli', function () {
   it('reports missing files without the JavaScript stack', function () {
     var res = stylus(['-p', 'missing.styl'], '', dir);
     res.status.should.equal(1);
-    res.stderr.trim().should.equal("Stylus CLI Error: ENOENT: no such file or directory, stat 'missing.styl'");
+    // the path is absolute on Windows
+    res.stderr.should.match(/^Stylus CLI Error: ENOENT: no such file or directory, stat '[^']*missing\.styl'\n$/);
   });
 
   it('--quiet does not log the compiled files', function () {
