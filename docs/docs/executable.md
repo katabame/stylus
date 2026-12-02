@@ -33,7 +33,7 @@ Usage: stylus [options] [command] [< in [> out]]
 
 Commands:
 
-  help [<type>:]<prop> Opens help info at MDC for <prop> in
+  help [<type>:]<prop> Opens help info at MDN for <prop> in
                         your default browser. Optionally
                         searches other resources of <type>:
                         safari opera w3c ms caniuse quirksmode
@@ -54,6 +54,7 @@ Options:
   -l, --line-numbers      Emits comments in the generated CSS
                           indicating the corresponding Stylus line
   -m, --sourcemap         Generates a sourcemap in sourcemaps v3 format
+  -q, --quiet             Don't log the compiled and watched files
   --sourcemap-inline      Inlines sourcemap with full source text in base64 format
   --sourcemap-root <url>  "sourceRoot" property of the generated sourcemap
   --sourcemap-base <path> Base <path> from which sourcemap and all sources are relative
@@ -61,6 +62,7 @@ Options:
   -p, --print             Print out the compiled CSS
   --import <file>         Import stylus <file>
   --include-css           Include regular CSS on @import
+  --ext <ext>             Extension of the compiled files, default .css
   -D, --deps              Display dependencies of the compiled file
   --disable-cache         Disable caching
   --hoist-atrules         Move @import and @charset to the top

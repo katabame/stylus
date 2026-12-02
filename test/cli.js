@@ -59,4 +59,13 @@ describe('cli', function () {
     res.status.should.equal(1);
     res.stderr.trim().should.equal("Stylus CLI Error: ENOENT: no such file or directory, stat 'missing.styl'");
   });
+
+  it('--quiet does not log the compiled files', function () {
+    fs.writeFileSync(join(dir, 'a.styl'), '.a\n  color: red\n');
+    var res = stylus(['--quiet', '--sourcemap', 'a.styl'], '', dir);
+    res.status.should.equal(0);
+    res.stdout.should.equal('');
+    fs.existsSync(join(dir, 'a.css')).should.be.true;
+    fs.existsSync(join(dir, 'a.css.map')).should.be.true;
+  });
 });

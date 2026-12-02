@@ -5,6 +5,7 @@ Unreleased
   * fix: rules whose selector is the name of an `Object` property, e.g. `toString` or `constructor`, were dropped from the output
   * fix: `stylus -p` exits quietly when its output is closed early (e.g. piped to `head`), instead of failing with an unhandled `EPIPE` error
   * fix: the CLI reports Stylus errors (`ParseError`...) and missing files without the JavaScript stack, which is kept for internal errors
+  * fix: `stylus --quiet` no longer logs the compiled files and source maps, only errors
 
 0.5.4 / 2026-12-01
 ===================
