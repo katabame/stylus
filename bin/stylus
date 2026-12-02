@@ -604,12 +604,11 @@ function repl() {
  */
 
 function highlight(str) {
-  return str
-    .replace(/(#)?(\d+(\.\d+)?)/g, function($0, $1, $2){
-      return $1 ? $0 : '\033[36m' + $2 + '\033[0m';
-    })
-    .replace(/(#[\da-fA-F]+)/g, '\033[33m$1\033[0m')
-    .replace(/('.*?'|".*?")/g, '\033[32m$1\033[0m');
+  // strings, colors and numbers in one pass, so that the digits of
+  // colors and strings aren't highlighted as numbers
+  return str.replace(/('.*?'|".*?")|(#[\da-fA-F]+)|(\d+(?:\.\d+)?)/g, function($0, string, color){
+    return (string ? '\033[32m' : color ? '\033[33m' : '\033[36m') + $0 + '\033[0m';
+  });
 }
 
 /**

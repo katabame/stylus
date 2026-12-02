@@ -68,4 +68,10 @@ describe('cli', function () {
     fs.existsSync(join(dir, 'a.css')).should.be.true;
     fs.existsSync(join(dir, 'a.css.map')).should.be.true;
   });
+
+  it('--interactive highlights colors as a whole', function () {
+    var res = stylus(['--interactive'], 'lighten(red, 10%)\n"a1"\n');
+    res.stdout.should.contain('\x1b[33m#ff1a1a\x1b[0m');
+    res.stdout.should.contain('\x1b[32m"a1"\x1b[0m');
+  });
 });
