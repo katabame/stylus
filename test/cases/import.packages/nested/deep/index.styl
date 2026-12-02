@@ -1,0 +1,9 @@
+// packages of the node_modules of a parent directory
+@import 'pkg-parent'
+// a file of a package
+@import 'pkg-sub/styles/button'
+@import 'pkg-sub/styles/link.styl'
+@import 'pkg-sub/components'
+// subpath exports of a scoped package
+@import '@scope/pkg-exports/theme'
+@import '@scope/pkg-exports/themes/dark'

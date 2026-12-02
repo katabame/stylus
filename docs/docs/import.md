@@ -74,8 +74,13 @@ stylus(str)
 
 `@import "<package>"` looks up `node_modules/<package>`: its `main` file when it's a `.styl` or `.css` file, else the `style` field or `style` export of its `package.json` (the convention of CSS packages such as Bootstrap or Tailwind CSS), else its `index.styl`.
 
+The `node_modules` directory is looked up next to the lookup paths (the directory of the importing file and the `paths` setting), then in their parent directories, like Node.js does.
+
+`@import "<package>/<subpath>"` imports a file of a package: the `./<subpath>` entry of its `exports` (or a `./prefix/*` pattern) when it's a `.styl` or `.css` file or has a `style` condition, else the file `node_modules/<package>/<subpath>.styl`.
+
 ```stylus
 @import "bootstrap"
+@import "my-theme/dark"
 ```
 
 ## Require

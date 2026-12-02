@@ -1,0 +1,3 @@
+test/deps-resolver/packages/nested/index.styl
+test/deps-resolver/packages/node_modules/dep-parent/index.styl
+test/deps-resolver/packages/node_modules/dep-sub/styles/a.styl
