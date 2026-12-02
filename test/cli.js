@@ -74,4 +74,10 @@ describe('cli', function () {
     res.stdout.should.contain('\x1b[33m#ff1a1a\x1b[0m');
     res.stdout.should.contain('\x1b[32m"a1"\x1b[0m');
   });
+
+  it('--line-numbers only annotates rules with output', function () {
+    var res = stylus(['--line-numbers'], 'f()\n  1\n.a\n  color: red\n');
+    res.status.should.equal(0);
+    res.stdout.trim().should.equal('/* line 3 : stdin */\n.a {\n  color: #f00;\n}');
+  });
 });

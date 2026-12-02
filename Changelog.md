@@ -7,6 +7,7 @@ Unreleased
   * fix: the CLI reports Stylus errors (`ParseError`...) and missing files without the JavaScript stack, which is kept for internal errors
   * fix: `stylus --quiet` no longer logs the compiled files and source maps, only errors
   * fix: `stylus --interactive` highlighted the digits of colors and strings as numbers (`#ff1a1a`)
+  * fix: `--line-numbers` and `--firebug` no longer add debug info for the built-in functions, imports and function definitions, only for the rules
 
 0.5.4 / 2026-12-01
 ===================
