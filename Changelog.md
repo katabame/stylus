@@ -1,3 +1,7 @@
+Unreleased
+===================
+  * fix: units of CSS Values 4 (`cqi`, `cqw`... `lh`, `rlh`, `cap`, `ic`, `rex`, `rch`, `rcap`, `ric`, `Q`) after a parenthesized expression were output with a space: `(n)cqi` was `3 cqi`
+
 0.6.0 / 2026-12-02
 ===================
   * feat: `@import` of a package looks up `node_modules` in the parent directories of the importing file too, like Node.js (a file in `src/` couldn't import packages of the project's `node_modules`), and imports files of packages: `@import 'pkg/sub/file'` (`node_modules/pkg/sub/file.styl`) and subpath `exports` (`"./theme": { "style": "./src/theme.styl" }`, `"./themes/*"`)
