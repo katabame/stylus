@@ -10,6 +10,7 @@ Unreleased
   * fix: interpolated colors were empty: `for c in red blue` with `.text-{c}` output `.text-` twice, now `.text-red` and `.text-blue` (also in property names and `@keyframes` names); other colors are interpolated as written (`#abc`) or as computed
   * fix: custom property names starting with an interpolation, `--{name}: value`, failed to parse (`expected ":", got "}"`); `--color-{name}` already worked
   * fix: interpolations within a block on one line failed to parse: `.a { border-{side}: 0 }` (`expected ":", got "}"`), while the same block on several lines worked
+  * fix: nested media queries that can't be merged into a single query are output nested (`@media not print { @media (hover) { ... } }`); they were dropped, e.g. `@media (hover)` within `@media not print`. Media queries are merged as Sass does: `screen` within `all` is `screen` (it was dropped), and `not screen and (a)` within `not screen and (b)` is kept nested (it was merged into `not screen and (a) and (b)`, which matches other media)
 
 0.6.0 / 2026-12-02
 ===================

@@ -80,6 +80,25 @@ Would yield to
 }
 ```
 
+Media queries that no media matches both are dropped (`screen` within `print`). Media queries that can't be combined into one, e.g. `(hover)` within `not print`, stay nested:
+
+```stylus
+@media not print
+  @media (hover)
+    .foo
+      color: #100
+```
+
+```css
+@media not print {
+  @media (hover) {
+    .foo {
+      color: #100;
+    }
+  }
+}
+```
+
 ## Interpolations and variables
 
 You can use both interpolations and variables inside media queries, so it is possible to do things like this:

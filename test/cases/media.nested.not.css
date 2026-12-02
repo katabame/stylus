@@ -1,0 +1,44 @@
+@media not print {
+  .a {
+    color: #f00;
+  }
+  @media (hover) {
+    .a {
+      color: #00f;
+    }
+    @media (min-width: 1px) {
+      .a {
+        color: #008000;
+      }
+    }
+  }
+}
+@media not screen and (min-width: 1px) {
+  @media not screen and (max-width: 2px) {
+    .b {
+      color: #f00;
+    }
+  }
+}
+@media not screen and (color) {
+  @media screen {
+    .c {
+      color: #f00;
+    }
+  }
+}
+@media screen {
+  .d {
+    color: #f00;
+  }
+}
+@media print {
+  .d {
+    color: #00f;
+  }
+}
+@media not screen {
+  .d {
+    color: #008000;
+  }
+}
