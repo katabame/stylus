@@ -3,6 +3,7 @@ Unreleased
   * fix: units of CSS Values 4 (`cqi`, `cqw`... `lh`, `rlh`, `cap`, `ic`, `rex`, `rch`, `rcap`, `ric`, `Q`) after a parenthesized expression were output with a space: `(n)cqi` was `3 cqi`
   * fix: `null` values of `json()` files were empty objects with `{ hash: true }` (`typeof()` was `'object'`), and didn't define their variable without it
   * fix: media queries nested within a media query of a selector were output after the following media queries of the selector, which changed the cascade: in `.a` with `@media (min-width: 1px)` containing `@media (orientation: landscape)`, followed by `@media print`, the landscape rule came after the print rule
+  * fix: `stylus.convertCSS()` output the margin boxes of `@page` (`@top-left`...) as `@page-margin-box top-left`
 
 0.6.0 / 2026-12-02
 ===================
