@@ -3,6 +3,10 @@ Unreleased
   * fix: units of CSS Values 4 (`cqi`, `cqw`... `lh`, `rlh`, `cap`, `ic`, `rex`, `rch`, `rcap`, `ric`, `Q`) after a parenthesized expression were output with a space: `(n)cqi` was `3 cqi`
   * fix: `null` values of `json()` files were empty objects with `{ hash: true }` (`typeof()` was `'object'`), and didn't define their variable without it
   * fix: media queries nested within a media query of a selector were output after the following media queries of the selector, which changed the cascade: in `.a` with `@media (min-width: 1px)` containing `@media (orientation: landscape)`, followed by `@media print`, the landscape rule came after the print rule
+  * fix: `stylus.convertCSS()` output the margin boxes of `@page` (`@top-left`...) as `@page-margin-box top-left`
+  * fix: `stylus --css` reports invalid CSS as `ParseError: <file>:<line>:<column>: <reason>`; from stdin, it failed with an unhandled error that printed the minified source of `@adobe/css-tools`
+  * fix: `stylus.middleware()` didn't compile files whose URL is percent-encoded, such as names with spaces or non-ASCII characters (`/my%20file.css` looked for `my%20file.styl`)
+  * fix: `stylus().deps()` failed with `Maximum call stack size exceeded` on recursive functions, and with a `TypeError` on imports of computed paths (`@import dir + '/file'`), which are skipped
 
 0.6.0 / 2026-12-02
 ===================
