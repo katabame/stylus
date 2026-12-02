@@ -1,0 +1,12 @@
+.webp {
+  lossy: 33px 17px;
+  lossless: 4097px 3px;
+  alpha: 300px 201px;
+}
+.svg {
+  viewbox: 48px 24px;
+  percent: 64px 32px;
+}
+.jpeg {
+  arithmetic: 21px 13px;
+}

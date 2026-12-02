@@ -265,11 +265,14 @@ invert(#d62828)
 
 ### spin(color, amount)
 
-Spins hue of the given `color` by `amount`.
+Spins hue of the given `color` by `amount`, in degrees unless it has another angle unit (`rad`, `grad`, `turn`).
 
 ```stylus
 spin(#ff0000, 90deg)
 // => #80ff00
+
+spin(#ff0000, 0.5turn)
+// => #0ff
 ```
 
 ### grayscale(color)
@@ -1189,6 +1192,8 @@ opposite-position('top' 'left')
 ### image-size(path)
 
 Returns the `width` and `height` of the image found at `path`. Lookups are performed in the same manner as `@import`, altered by the `paths` setting.
+
+Supported formats: PNG, GIF, JPEG, WebP and SVG. The size of an SVG is that of its `width` and `height` attributes, or of its `viewBox` when they are missing or in percent.
 
 ```stylus
 width(img)

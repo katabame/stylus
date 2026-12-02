@@ -1,0 +1,25 @@
+.hsl {
+  deg: #40bfbf;
+  unitless: #40bfbf;
+  turn: #40bfbf;
+  rad: #40bfbf;
+  grad: #40bfbf;
+  space: #40bfbf;
+  slash: rgba(64,191,191,0.5);
+  hsla: rgba(64,191,191,0.5);
+}
+.spin {
+  turn: #0ff;
+  deg: #0ff;
+  unitless: #0ff;
+  rad: #0ff;
+  negative: #f00;
+}
+.hue {
+  turn: #0ff;
+  value: 180deg;
+}
+.operators {
+  plus: #0ff;
+  minus: #0ff;
+}
