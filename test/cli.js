@@ -65,6 +65,18 @@ describe('cli', function () {
     res.stderr.should.match(/^Stylus CLI Error: ENOENT: no such file or directory, stat '[^']*missing\.styl'\n$/);
   });
 
+  it('--css reports invalid CSS without the JavaScript stack', function () {
+    var res = stylus(['--css'], '.a {\n  color: red;\n');
+    res.status.should.equal(1);
+    res.stderr.should.equal('ParseError: stdin:3:1: missing \'}\'\n');
+
+    fs.writeFileSync(join(dir, 'a.css'), '.a {');
+    res = stylus(['--css', 'a.css'], '', dir);
+    res.status.should.equal(1);
+    res.stderr.should.equal('ParseError: a.css:1:5: missing \'}\'\n');
+    fs.existsSync(join(dir, 'a.styl')).should.be.false;
+  });
+
   it('--quiet does not log the compiled files', function () {
     fs.writeFileSync(join(dir, 'a.styl'), '.a\n  color: red\n');
     var res = stylus(['--quiet', '--sourcemap', 'a.styl'], '', dir);

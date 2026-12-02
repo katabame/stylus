@@ -501,7 +501,11 @@ if (convertCSS) {
       stdin.setEncoding('utf8');
       stdin.on('data', function(chunk){ str += chunk; });
       stdin.on('end', function(){
-        var out = stylus.convertCSS(str);
+        try {
+          var out = cssToStylus(str, 'stdin');
+        } catch (err) {
+          return fatal(err);
+        }
         console.log(out);
       });
   }
@@ -612,6 +616,24 @@ function highlight(str) {
 }
 
 /**
+ * Convert the CSS `str` of `file` to Stylus, reporting where
+ * the CSS is invalid.
+ */
+
+function cssToStylus(str, file) {
+  try {
+    return stylus.convertCSS(str);
+  } catch (err) {
+    if (err.reason && err.line) {
+      var error = new Error(file + ':' + err.line + ':' + err.column + ': ' + err.reason);
+      error.name = 'ParseError';
+      throw error;
+    }
+    throw err;
+  }
+}
+
+/**
  * Convert a CSS file to a Styl file
  */
 
@@ -622,7 +644,7 @@ function compileCSSFile(file, fileOut) {
       fs.readFile(file, 'utf8', function(err, str){
         if (err) return fatal(err);
         try {
-          var styl = stylus.convertCSS(str);
+          var styl = cssToStylus(str, file);
         } catch (err) {
           return fatal(err);
         }
