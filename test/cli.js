@@ -45,4 +45,18 @@ describe('cli', function () {
       done();
     });
   });
+
+  it('reports Stylus errors without the JavaScript stack', function () {
+    var res = stylus([], '.a\n  b: (\n');
+    res.status.should.equal(1);
+    res.stderr.should.contain('ParseError: stdin:3:1');
+    res.stderr.should.contain('expected ")", got "outdent"');
+    res.stderr.should.not.contain('lib/parser.js');
+  });
+
+  it('reports missing files without the JavaScript stack', function () {
+    var res = stylus(['-p', 'missing.styl'], '', dir);
+    res.status.should.equal(1);
+    res.stderr.trim().should.equal("Stylus CLI Error: ENOENT: no such file or directory, stat 'missing.styl'");
+  });
 });

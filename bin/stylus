@@ -24,6 +24,31 @@ process.stdout.on('error', function (err) {
 });
 
 /**
+ * Return the message to report for `err`: Stylus errors and file errors
+ * already say where they are, the stack is only useful for internal
+ * errors (bugs).
+ */
+
+function errorMessage(err) {
+  var internal = err instanceof TypeError
+    || err instanceof ReferenceError
+    || err instanceof RangeError
+    || err instanceof SyntaxError;
+  if (internal || !err.message) return err.stack || String(err);
+  var name = err.code ? 'Stylus CLI Error' : 'Error' != err.name && err.name;
+  return (name ? name + ': ' : '') + err.message.replace(/\n+$/, '');
+}
+
+/**
+ * Report `err` and exit.
+ */
+
+function fatal(err) {
+  console.error(errorMessage(err));
+  process.exit(1);
+}
+
+/**
  * Arguments.
  */
 
@@ -593,13 +618,17 @@ function highlight(str) {
 
 function compileCSSFile(file, fileOut) {
   fs.stat(file, function(err, stat){
-    if (err) throw err;
+    if (err) return fatal(err);
     if (stat.isFile()) {
       fs.readFile(file, 'utf8', function(err, str){
-        if (err) throw err;
-        var styl = stylus.convertCSS(str);
+        if (err) return fatal(err);
+        try {
+          var styl = stylus.convertCSS(str);
+        } catch (err) {
+          return fatal(err);
+        }
         fs.writeFile(fileOut, styl, function(err){
-         if (err) throw err;
+          if (err) return fatal(err);
         });
       });
     }
@@ -621,7 +650,7 @@ function compileStdio() {
     usePlugins(style);
     importFiles(style);
     style.render(function(err, css){
-      if (err) throw err;
+      if (err) return fatal(err);
       if (compare) {
         console.log('\n\x1b[1mInput:\x1b[0m');
         console.log(str);
@@ -649,15 +678,19 @@ function displayDeps() {
   files.forEach(function(file){
     // ensure file exists
     fs.stat(file, function(err, stat){
-      if (err) throw err;
+      if (err) return fatal(err);
       fs.readFile(file, 'utf8', function(err, str){
-        if (err) throw err;
+        if (err) return fatal(err);
         options.filename = file;
         var style = stylus(str, options);
 
         usePlugins(style);
         importFiles(style);
-        console.log(style.deps().join('\n'));
+        try {
+          console.log(style.deps().join('\n'));
+        } catch (err) {
+          fatal(err);
+        }
       });
     });
   });
@@ -671,8 +704,8 @@ function compileFile(file) {
   // in watch mode, a file may be missing for a moment while an editor
   // saves it (write and rename): report it and wait for the next change
   function fail(err) {
-    if (!watchers) throw err;
-    console.error(err.stack || err.message);
+    if (!watchers) return fatal(err);
+    console.error(errorMessage(err));
   }
 
   // ensure file exists
@@ -694,11 +727,7 @@ function compileFile(file) {
         style.render(function(err, css){
           watchImports(file, options._imports);
           if (err) {
-            if (watchers) {
-              console.error(err.stack || err.message);
-            } else {
-              throw err;
-            }
+            fail(err);
           } else {
             writeFile(file, css);
             // write sourcemap
@@ -754,7 +783,7 @@ function writeFile(file, css) {
   mkdirSync(dirname(path), { recursive: true })
 
   fs.writeFile(path, css, function(err){
-    if (err) throw err;
+    if (err) return fatal(err);
     console.log('  \033[90mcompiled\033[0m %s', path);
     // --watch support
     watch(file, file);
@@ -771,7 +800,7 @@ function writeSourcemap(file, sourcemap) {
   mkdirSync(dirname(path), { recursive: true })
 
   fs.writeFile(path, JSON.stringify(sourcemap), function(err){
-    if (err) throw err;
+    if (err) return fatal(err);
     // don't output log message if --print is present
     if (!print) console.log('  \033[90mgenerated\033[0m %s', path);
   });
