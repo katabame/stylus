@@ -1,0 +1,26 @@
+.text-red {
+  color: #f00;
+  border-red-color: #f00;
+}
+.text-blue {
+  color: #00f;
+  border-blue-color: #00f;
+}
+.text-transparent {
+  color: transparent;
+  border-transparent-color: transparent;
+}
+.bg-black {
+  --color-black: #000;
+}
+.bg-white {
+  --color-white: #fff;
+}
+.theme-green {
+  color: #008000;
+}
+@keyframes fade-red {
+  to {
+    color: #f00;
+  }
+}

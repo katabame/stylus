@@ -1,0 +1,19 @@
+for c in red blue transparent
+  .text-{c}
+    color: c
+    border-{c}-color: c
+
+palette = black white
+for name in palette
+  .bg-{name}
+    --color-{name}: name
+
+theme(col)
+  .theme-{col}
+    color: col
+
+theme(green)
+
+@keyframes fade-{red}
+  to
+    color: red
