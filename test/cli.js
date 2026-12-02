@@ -36,8 +36,9 @@ describe('cli', function () {
   });
 
   it('exits quietly when the output is closed early', function (done) {
-    // more output than the pipe buffer (64KB)
-    fs.writeFileSync(join(dir, 'a.styl'), '.a\n  color: red\n'.repeat(5000));
+    // much more output than the pipe buffer, so that it's still being
+    // written when the reader closes it
+    fs.writeFileSync(join(dir, 'a.styl'), '.a\n  color: red\n'.repeat(20000));
     var child = spawn(process.execPath, [bin, '-p', 'a.styl'], { cwd: dir })
       , stderr = '';
     child.stderr.on('data', function (chunk) { stderr += chunk; });
