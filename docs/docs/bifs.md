@@ -1193,6 +1193,8 @@ opposite-position('top' 'left')
 
 Returns the `width` and `height` of the image found at `path`. Lookups are performed in the same manner as `@import`, altered by the `paths` setting.
 
+Supported formats: PNG, GIF, JPEG, WebP and SVG. The size of an SVG is that of its `width` and `height` attributes, or of its `viewBox` when they are missing or in percent.
+
 ```stylus
 width(img)
   return image-size(img)[0]

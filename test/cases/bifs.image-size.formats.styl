@@ -1,0 +1,13 @@
+// formats other than those of bifs.image-size
+.webp
+  lossy: image-size('lossy.webp')
+  lossless: image-size('lossless.webp')
+  alpha: image-size('alpha.webp')
+
+.svg
+  viewbox: image-size('viewbox.svg')
+  percent: image-size('percent.svg')
+
+.jpeg
+  // SOF9 frame (arithmetic coding)
+  arithmetic: image-size('arithmetic.jpg')
