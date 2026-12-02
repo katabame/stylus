@@ -1,0 +1,10 @@
+:root {
+  --primary: #00f;
+  --gap: 4px;
+  --gap-half: 2px;
+  --color-primary: #f00;
+}
+.a {
+  --size: 10px;
+  -webkit-x: 1;
+}

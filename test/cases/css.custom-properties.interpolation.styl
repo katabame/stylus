@@ -1,0 +1,14 @@
+tokens = { primary: #00f, gap: 4px }
+
+:root
+  for name, value in tokens
+    --{name}: value
+  --{gap}-half: (4px / 2)
+  --color-{primary}: red
+
+theme-var(name, value)
+  --{name}: value
+
+.a
+  theme-var(size, 10px)
+  -{webkit}-x: 1

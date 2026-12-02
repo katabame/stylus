@@ -8,6 +8,7 @@ Unreleased
   * fix: `stylus.middleware()` didn't compile files whose URL is percent-encoded, such as names with spaces or non-ASCII characters (`/my%20file.css` looked for `my%20file.styl`)
   * fix: `stylus().deps()` failed with `Maximum call stack size exceeded` on recursive functions, and with a `TypeError` on imports of computed paths (`@import dir + '/file'`), which are skipped
   * fix: interpolated colors were empty: `for c in red blue` with `.text-{c}` output `.text-` twice, now `.text-red` and `.text-blue` (also in property names and `@keyframes` names); other colors are interpolated as written (`#abc`) or as computed
+  * fix: custom property names starting with an interpolation, `--{name}: value`, failed to parse (`expected ":", got "}"`); `--color-{name}` already worked
 
 0.6.0 / 2026-12-02
 ===================

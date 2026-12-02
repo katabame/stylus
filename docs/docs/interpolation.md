@@ -84,6 +84,27 @@ Yields:
   background: #000;
 }
 ```
+## Custom Properties
+
+The name of a custom property can be interpolated too, e.g. to output design tokens:
+
+```stylus
+tokens = { primary: #00f, gap: 4px }
+
+:root
+  for name, value in tokens
+    --{name}: value
+```
+
+Yields:
+
+```css
+:root {
+  --primary: #00f;
+  --gap: 4px;
+}
+```
+
 ## Colors
 
 A color is interpolated as its name, as written, or as computed:
