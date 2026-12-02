@@ -1,0 +1,12 @@
+// a function calling itself, which imports a file
+cols(n)
+  if n > 0
+    @import 'recursion/a'
+    cols(n - 1)
+
+cols(3)
+
+// a path known only once evaluated
+dir = 'recursion'
+@import dir + '/b'
+@import 'recursion/b'
