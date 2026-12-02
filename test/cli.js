@@ -24,6 +24,9 @@ function stylus(args, input, cwd) {
 describe('cli', function () {
   var dir;
 
+  // each test starts a process, slower with coverage or on Deno
+  this.timeout(10000);
+
   beforeEach(function () {
     dir = fs.mkdtempSync(join(os.tmpdir(), 'stylus-cli-'));
   });
@@ -33,8 +36,8 @@ describe('cli', function () {
   });
 
   it('exits quietly when the output is closed early', function (done) {
-    // more output than the pipe buffer
-    fs.writeFileSync(join(dir, 'a.styl'), '.a\n  color: red\n'.repeat(20000));
+    // more output than the pipe buffer (64KB)
+    fs.writeFileSync(join(dir, 'a.styl'), '.a\n  color: red\n'.repeat(5000));
     var child = spawn(process.execPath, [bin, '-p', 'a.styl'], { cwd: dir })
       , stderr = '';
     child.stderr.on('data', function (chunk) { stderr += chunk; });
