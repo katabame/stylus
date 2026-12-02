@@ -3,6 +3,7 @@ Unreleased
   * perf: the preprocessing of the source was quadratic in its size: compiling a 40,000-line file took 2.3s, 1.6s of it before parsing, now 0.7s in all
   * perf: faster compilation of any file (~10–15%): visit method and node names are cached, fewer strings are built while lexing and clamping colors
   * fix: rules whose selector is the name of an `Object` property, e.g. `toString` or `constructor`, were dropped from the output
+  * fix: `stylus -p` exits quietly when its output is closed early (e.g. piped to `head`), instead of failing with an unhandled `EPIPE` error
 
 0.5.4 / 2026-12-01
 ===================
