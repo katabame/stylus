@@ -1,0 +1,14 @@
+// null values are null, not empty objects
+vars = json('import.json/null.json', { hash: true })
+json('import.json/null.json')
+
+.hash
+  a: typeof(vars.empty)
+  b: typeof(vars.nested.empty)
+  c: vars.nested.size
+
+.variables
+  a: typeof(empty)
+  b: typeof(nested-empty)
+  c: nested-size
+  d: empty == null

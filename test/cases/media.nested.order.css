@@ -1,0 +1,41 @@
+@media (min-width: 1px) {
+  .a {
+    color: #f00;
+  }
+}
+@media (min-width: 1px) and (orientation: landscape) {
+  .a {
+    color: #00f;
+  }
+}
+@media print {
+  .a {
+    color: #008000;
+  }
+}
+@media screen {
+  .b {
+    a: 1;
+    e: 5;
+  }
+}
+@media screen and (min-width: 1px) {
+  .b {
+    b: 2;
+  }
+}
+@media screen and (min-width: 1px) and (orientation: landscape) {
+  .b {
+    c: 3;
+  }
+}
+@media screen and (max-width: 9px) {
+  .b {
+    d: 4;
+  }
+}
+@media print {
+  .b {
+    f: 6;
+  }
+}
