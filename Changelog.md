@@ -2,6 +2,7 @@ Unreleased
 ===================
   * fix: hues in `turn`, `rad` or `grad` were taken as degrees by `hsl()`, `hsla()`, `hue()`, `spin()` and color arithmetic: `hsl(0.5turn, 50%, 50%)` was red instead of cyan, and `red + 0.5turn` added 0.5 to each channel
   * feat: `image-size()` supports WebP images (lossy, lossless and extended) and JPEG with any start of frame (e.g. arithmetic coding), and uses the `viewBox` of SVG images without `width` / `height` or with dimensions in percent (`width="100%"` was 100px)
+  * feat: `embedurl()` knows the mime types of `.avif` and `.otf` files, which were output as `url()` to the file
 
 0.5.5 / 2026-12-02
 ===================

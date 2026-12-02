@@ -53,3 +53,26 @@ describe('utils.parseURL()', function () {
     });
   });
 });
+
+describe('embedurl()', function () {
+  var fs = require('fs')
+    , os = require('os')
+    , join = require('path').join
+    , stylus = require('../');
+
+  ['avif', 'otf'].forEach(function (ext) {
+    it('knows the mime type of .' + ext + ' files', function () {
+      var dir = fs.mkdtempSync(join(os.tmpdir(), 'stylus-url-'))
+        , mime = { avif: 'image/avif', otf: 'font/otf' }[ext];
+      try {
+        fs.writeFileSync(join(dir, 'a.' + ext), 'x');
+        stylus('.a\n  b: embedurl("a.' + ext + '")\n')
+          .include(dir)
+          .render()
+          .should.contain('url("data:' + mime + ';base64,eA==")');
+      } finally {
+        fs.rmSync(dir, { recursive: true, force: true });
+      }
+    });
+  });
+});
