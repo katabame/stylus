@@ -1,0 +1,13 @@
+.a {
+  border-top: 0;
+}
+.b {
+  --brand: #f00;
+  -brand-x: 1;
+}
+.c .d-top {
+  e: f;
+}
+.g-top {
+  h: i;
+}

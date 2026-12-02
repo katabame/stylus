@@ -1,0 +1,39 @@
+// can't be a single query: kept nested
+.a
+  @media not print
+    color: red
+    @media (hover)
+      color: blue
+      @media (min-width: 1px)
+        color: green
+
+@media not screen and (min-width: 1px)
+  @media not screen and (max-width: 2px)
+    .b
+      color: red
+
+.c
+  @media not screen and (color)
+    @media screen
+      color: red
+
+// merged
+.d
+  @media screen
+    @media not print
+      color: red
+  @media all
+    @media print
+      color: blue
+  @media not screen and (color)
+    @media not screen
+      color: green
+
+// no media matches both
+.e
+  @media not screen and (color)
+    @media screen and (color)
+      color: red
+  @media print
+    @media screen
+      color: blue
