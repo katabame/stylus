@@ -1,0 +1,22 @@
+// nested media queries are output in source order, before the media
+// queries that follow their parent
+.a
+  @media (min-width: 1px)
+    color: red
+    @media (orientation: landscape)
+      color: blue
+  @media print
+    color: green
+
+.b
+  @media screen
+    a: 1
+    @media (min-width: 1px)
+      b: 2
+      @media (orientation: landscape)
+        c: 3
+    @media (max-width: 9px)
+      d: 4
+    e: 5
+  @media print
+    f: 6
