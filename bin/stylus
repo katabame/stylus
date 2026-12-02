@@ -15,6 +15,40 @@ var fs = require('fs')
   , mkdirSync = fs.mkdirSync;
 
 /**
+ * Exit quietly when the output is closed early, e.g. `stylus -p a.styl | head`.
+ */
+
+process.stdout.on('error', function (err) {
+  if ('EPIPE' == err.code || 'EOF' == err.code) process.exit(0);
+  throw err;
+});
+
+/**
+ * Return the message to report for `err`: Stylus errors and file errors
+ * already say where they are, the stack is only useful for internal
+ * errors (bugs).
+ */
+
+function errorMessage(err) {
+  var internal = err instanceof TypeError
+    || err instanceof ReferenceError
+    || err instanceof RangeError
+    || err instanceof SyntaxError;
+  if (internal || !err.message) return err.stack || String(err);
+  var name = err.code ? 'Stylus CLI Error' : 'Error' != err.name && err.name;
+  return (name ? name + ': ' : '') + err.message.replace(/\n+$/, '');
+}
+
+/**
+ * Report `err` and exit.
+ */
+
+function fatal(err) {
+  console.error(errorMessage(err));
+  process.exit(1);
+}
+
+/**
  * Arguments.
  */
 
@@ -185,10 +219,10 @@ var usage = [
   , '    -d, --compare           Display input along with output'
   , '    -f, --firebug           Emits debug infos in the generated CSS that'
   , '                            can be used by the FireStylus Firebug plugin'
-	, '    -l, --line-numbers      Emits comments in the generated CSS'
+  , '    -l, --line-numbers      Emits comments in the generated CSS'
   , '                            indicating the corresponding Stylus line'
   , '    -m, --sourcemap         Generates a sourcemap in sourcemaps v3 format'
-	, '    -q, --quiet     				 Less noisy output'
+  , '    -q, --quiet             Don\'t log the compiled and watched files'
   , '    --sourcemap-inline      Inlines sourcemap with full source text in base64 format'
   , '    --sourcemap-root <url>  "sourceRoot" property of the generated sourcemap'
   , '    --sourcemap-base <path> Base <path> from which sourcemap and all sources are relative'
@@ -196,7 +230,7 @@ var usage = [
   , '    -p, --print             Print out the compiled CSS'
   , '    --import <file>         Import stylus <file>'
   , '    --include-css           Include regular CSS on @import'
-  , '	 --ext			 Specify custom file extension for compiled file, default .css'	
+  , '    --ext <ext>             Extension of the compiled files, default .css'
   , '    -D, --deps              Display dependencies of the compiled file'
   , '    --disable-cache         Disable caching'
   , '    --hoist-atrules         Move @import and @charset to the top'
@@ -243,10 +277,10 @@ while (args.length) {
     case '--sourcemap':
       sourcemap = {};
       break;
-		case '-q':
-		case '--quiet':
-			quiet = true;
-			break;
+    case '-q':
+    case '--quiet':
+      quiet = true;
+      break;
     case '--sourcemap-inline':
       sourcemap = sourcemap || {};
       sourcemap.inline = true;
@@ -570,12 +604,11 @@ function repl() {
  */
 
 function highlight(str) {
-  return str
-    .replace(/(#)?(\d+(\.\d+)?)/g, function($0, $1, $2){
-      return $1 ? $0 : '\033[36m' + $2 + '\033[0m';
-    })
-    .replace(/(#[\da-fA-F]+)/g, '\033[33m$1\033[0m')
-    .replace(/('.*?'|".*?")/g, '\033[32m$1\033[0m');
+  // strings, colors and numbers in one pass, so that the digits of
+  // colors and strings aren't highlighted as numbers
+  return str.replace(/('.*?'|".*?")|(#[\da-fA-F]+)|(\d+(?:\.\d+)?)/g, function($0, string, color){
+    return (string ? '\033[32m' : color ? '\033[33m' : '\033[36m') + $0 + '\033[0m';
+  });
 }
 
 /**
@@ -584,13 +617,17 @@ function highlight(str) {
 
 function compileCSSFile(file, fileOut) {
   fs.stat(file, function(err, stat){
-    if (err) throw err;
+    if (err) return fatal(err);
     if (stat.isFile()) {
       fs.readFile(file, 'utf8', function(err, str){
-        if (err) throw err;
-        var styl = stylus.convertCSS(str);
+        if (err) return fatal(err);
+        try {
+          var styl = stylus.convertCSS(str);
+        } catch (err) {
+          return fatal(err);
+        }
         fs.writeFile(fileOut, styl, function(err){
-         if (err) throw err;
+          if (err) return fatal(err);
         });
       });
     }
@@ -612,7 +649,7 @@ function compileStdio() {
     usePlugins(style);
     importFiles(style);
     style.render(function(err, css){
-      if (err) throw err;
+      if (err) return fatal(err);
       if (compare) {
         console.log('\n\x1b[1mInput:\x1b[0m');
         console.log(str);
@@ -640,15 +677,19 @@ function displayDeps() {
   files.forEach(function(file){
     // ensure file exists
     fs.stat(file, function(err, stat){
-      if (err) throw err;
+      if (err) return fatal(err);
       fs.readFile(file, 'utf8', function(err, str){
-        if (err) throw err;
+        if (err) return fatal(err);
         options.filename = file;
         var style = stylus(str, options);
 
         usePlugins(style);
         importFiles(style);
-        console.log(style.deps().join('\n'));
+        try {
+          console.log(style.deps().join('\n'));
+        } catch (err) {
+          fatal(err);
+        }
       });
     });
   });
@@ -662,8 +703,8 @@ function compileFile(file) {
   // in watch mode, a file may be missing for a moment while an editor
   // saves it (write and rename): report it and wait for the next change
   function fail(err) {
-    if (!watchers) throw err;
-    console.error(err.stack || err.message);
+    if (!watchers) return fatal(err);
+    console.error(errorMessage(err));
   }
 
   // ensure file exists
@@ -685,11 +726,7 @@ function compileFile(file) {
         style.render(function(err, css){
           watchImports(file, options._imports);
           if (err) {
-            if (watchers) {
-              console.error(err.stack || err.message);
-            } else {
-              throw err;
-            }
+            fail(err);
           } else {
             writeFile(file, css);
             // write sourcemap
@@ -745,8 +782,8 @@ function writeFile(file, css) {
   mkdirSync(dirname(path), { recursive: true })
 
   fs.writeFile(path, css, function(err){
-    if (err) throw err;
-    console.log('  \033[90mcompiled\033[0m %s', path);
+    if (err) return fatal(err);
+    if (!quiet) console.log('  \033[90mcompiled\033[0m %s', path);
     // --watch support
     watch(file, file);
   });
@@ -762,9 +799,9 @@ function writeSourcemap(file, sourcemap) {
   mkdirSync(dirname(path), { recursive: true })
 
   fs.writeFile(path, JSON.stringify(sourcemap), function(err){
-    if (err) throw err;
+    if (err) return fatal(err);
     // don't output log message if --print is present
-    if (!print) console.log('  \033[90mgenerated\033[0m %s', path);
+    if (!print && !quiet) console.log('  \033[90mgenerated\033[0m %s', path);
   });
 }
 
@@ -792,9 +829,7 @@ function watch(file, rootFile) {
     console.error('Stylus CLI Error: Watch and print cannot be used together');
     process.exit(1);
   }
-  if(!quiet){
-		console.log('  \033[90mwatching\033[0m %s', file);
-	}
+  if (!quiet) console.log('  \033[90mwatching\033[0m %s', file);
   // if is windows use fs.watch api instead
   // TODO: remove watchFile when fs.watch() works on osx etc
   if (isWindows) {

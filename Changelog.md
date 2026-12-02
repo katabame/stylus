@@ -3,6 +3,12 @@ Unreleased
   * perf: the preprocessing of the source was quadratic in its size: compiling a 40,000-line file took 2.3s, 1.6s of it before parsing, now 0.7s in all
   * perf: faster compilation of any file (~10–15%): visit method and node names are cached, fewer strings are built while lexing and clamping colors
   * fix: rules whose selector is the name of an `Object` property, e.g. `toString` or `constructor`, were dropped from the output
+  * fix: `stylus -p` exits quietly when its output is closed early (e.g. piped to `head`), instead of failing with an unhandled `EPIPE` error
+  * fix: the CLI reports Stylus errors (`ParseError`...) and missing files without the JavaScript stack, which is kept for internal errors
+  * fix: `stylus --quiet` no longer logs the compiled files and source maps, only errors
+  * fix: `stylus --interactive` highlighted the digits of colors and strings as numbers (`#ff1a1a`)
+  * fix: `--line-numbers` and `--firebug` no longer add debug info for the built-in functions, imports and function definitions, only for the rules
+  * fix: `stylus.middleware()` didn't compile files in directories whose name contains `.css` (`/my.css-dir/a.css` looked for `my.styl-dir/a.css`)
 
 0.5.4 / 2026-12-01
 ===================
