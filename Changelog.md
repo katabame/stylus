@@ -1,3 +1,7 @@
+Unreleased
+===================
+  * fix: hues in `turn`, `rad` or `grad` were taken as degrees by `hsl()`, `hsla()`, `hue()`, `spin()` and color arithmetic: `hsl(0.5turn, 50%, 50%)` was red instead of cyan, and `red + 0.5turn` added 0.5 to each channel
+
 0.5.5 / 2026-12-02
 ===================
   * perf: the preprocessing of the source was quadratic in its size: compiling a 40,000-line file took 2.3s, 1.6s of it before parsing, now 0.7s in all

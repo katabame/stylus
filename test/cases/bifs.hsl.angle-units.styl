@@ -1,0 +1,25 @@
+// the hue is cyan (180deg) in every rule
+.hsl
+  deg: hsl(180deg, 50%, 50%)
+  unitless: hsl(180, 50%, 50%)
+  turn: hsl(0.5turn, 50%, 50%)
+  rad: hsl(3.14159265rad, 50%, 50%)
+  grad: hsl(200grad, 50%, 50%)
+  space: hsl(0.5turn 50% 50%)
+  slash: hsl(0.5turn 50% 50% / .5)
+  hsla: hsla(0.5turn, 50%, 50%, .5)
+
+.spin
+  turn: spin(red, 0.5turn)
+  deg: spin(red, 180deg)
+  unitless: spin(red, 180)
+  rad: spin(red, 3.14159265rad)
+  negative: spin(cyan, -200grad)
+
+.hue
+  turn: hue(red, 0.5turn)
+  value: hue(hsl(0.5turn, 50%, 50%))
+
+.operators
+  plus: red + 0.5turn
+  minus: red - 200grad

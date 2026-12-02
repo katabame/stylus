@@ -265,11 +265,14 @@ invert(#d62828)
 
 ### spin(color, amount)
 
-Spins hue of the given `color` by `amount`.
+Spins hue of the given `color` by `amount`, in degrees unless it has another angle unit (`rad`, `grad`, `turn`).
 
 ```stylus
 spin(#ff0000, 90deg)
 // => #80ff00
+
+spin(#ff0000, 0.5turn)
+// => #0ff
 ```
 
 ### grayscale(color)

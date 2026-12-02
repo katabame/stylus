@@ -156,7 +156,7 @@ fade-in(color, amount)
 // spin hue by a given amount
 
 spin(color, amount)
-  color + unit(amount, deg)
+  color + (unit(amount) in (rad grad turn) ? amount : unit(amount, deg))
 
 // mix two colors by a given amount
 
