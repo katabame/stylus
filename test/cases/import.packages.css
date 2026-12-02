@@ -1,0 +1,18 @@
+.pkg-parent {
+  color: #f00;
+}
+.pkg-sub-button {
+  color: #008000;
+}
+.pkg-sub-link {
+  color: #00f;
+}
+.pkg-sub-components {
+  color: #000080;
+}
+.pkg-exports-theme {
+  color: #800080;
+}
+.pkg-exports-dark {
+  color: #000;
+}
