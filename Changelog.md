@@ -4,6 +4,7 @@ Unreleased
   * fix: `@media` within `@layer`, `@supports`, `@container`... within `@media` was moved out of the at-rule, which was lost: `@media print { @layer a { @media (hover) { ... } } }` output `@media print and (hover)` without the layer. So was `@media` within `@media` directly in an at-rule. They're now output nested
   * fix: `url()` with double quotes in its value, e.g. `url('data:image/svg+xml,<svg xmlns="...">')`, was output between double quotes, which is invalid CSS
   * fix: `compress` removed the unit of zeros where it's required: `clamp(0px, 5vw, 1rem)` (`clamp(0,5vw,1rem)` is invalid), custom properties (`--gap: 0px` used in `calc()`), fallback values, `@property` and units other than lengths (`0turn`, `0dppx`)
+  * fix: `compress` removed the `;` between the declarations of an at-rule and its nested rules: `@page{margin:1cm@top-left{...}}`
 
 0.6.1 / 2026-12-03
 ===================
