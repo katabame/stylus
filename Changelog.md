@@ -20,6 +20,7 @@ Unreleased
   * fix: `@supports at-rule(@layer)` failed with an internal error
   * fix: Tailwind CSS: `--color-*: initial` and `a{@apply b c}` failed to parse, and `@variant` within a rule lost its selector
   * fix: `sin()`, `cos()` and `tan()` took angles in `turn` and `grad` as radians: `sin(0.25turn)` was 0.247 instead of 1
+  * feat: `range()` with a negative step returns a descending list: `range(10, 1, -3)` is `10 7 4 1`. `range(1, 10, -1)` never ended
 
 0.6.1 / 2026-12-03
 ===================

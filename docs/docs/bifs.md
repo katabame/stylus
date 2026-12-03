@@ -738,7 +738,7 @@ avg(1 2 3)
 
 Returns a list of units from `start` to `stop` (included) by given `step`. 
 
-The `step` argument defaults to `1` if omitted.  It cannot be `0`.
+The `step` argument defaults to `1` if omitted.  It cannot be `0`. With a negative `step`, the list is descending.
 
 ```stylus
 range(1, 6)
@@ -753,6 +753,9 @@ range(-6, -1, 2)
 
 range(1px, 3px, 0.5px)
 // 1px 1.5px 2px 2.5px 3px
+
+range(10, 1, -3)
+// 10 7 4 1
 ```
 
 It is most often used in `for` loops:
