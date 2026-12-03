@@ -19,6 +19,7 @@ var cases = {
   'unclosed block with an interpolation': ['.a { .{b} ', 'got "eos"'],
   'missing operand of not': ['.a\n  b: not\n', 'missing operand'],
   'missing condition of a ternary': [' ? color: red\n', 'missing condition'],
+  'assignment to a value': ['.a\n  b: 1px = 2\n', 'invalid left-hand side'],
   'subscript of nothing': ['.a\n  b: [1]\n', 'missing left-hand operand'],
   'block without selector': ['{ display: block }', 'expected a selector'],
   // not joined to the value of `color`
