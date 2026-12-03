@@ -1,0 +1,38 @@
+@media (min-width: 1px) {
+  @layer x {
+    .a {
+      b: c;
+    }
+    @media (hover) {
+      .a {
+        d: e;
+      }
+      .a:hover {
+        f: g;
+      }
+    }
+  }
+}
+@media (min-width: 1px) {
+  @supports (display: grid) {
+    @media (hover) {
+      .a {
+        b: c;
+      }
+    }
+  }
+}
+@layer x {
+  @media print {
+    @media (hover) {
+      .a {
+        b: c;
+      }
+    }
+  }
+  @media print and (hover) {
+    .a {
+      b: c;
+    }
+  }
+}

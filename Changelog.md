@@ -1,6 +1,7 @@
 Unreleased
 ===================
   * fix: minified nested CSS failed to parse (`unexpected "eos"`) when a rule starting with `&` follows another one: `.a{&:hover{b:c}&:focus{d:e}}`. Libraries such as daisyUI can be compiled
+  * fix: `@media` within `@layer`, `@supports`, `@container`... within `@media` was moved out of the at-rule, which was lost: `@media print { @layer a { @media (hover) { ... } } }` output `@media print and (hover)` without the layer. So was `@media` within `@media` directly in an at-rule. They're now output nested
 
 0.6.1 / 2026-12-03
 ===================
