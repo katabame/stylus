@@ -32,7 +32,7 @@ Unreleased
   * fix: `@require` of CSS files within a rule was lost when followed by `if`, `for` or a mixin
   * fix: rules with many `if`, `for` and mixins were evaluated again from their start after each of them, which took quadratic time
   * fix: an unclosed block with an interpolation (`.a { .{b} `) ran out of memory
-  * fix: thousands of blank lines failed with `Maximum call stack size exceeded`
+  * fix: thousands of blank lines failed with `Maximum call stack size exceeded`, and took quadratic time
   * fix: internal errors of `@extend` outside of a rule, `not` and `?` without operand, blocks without selector, declarations without selector in nested media queries and `current-media()` outside of a block
   * fix: `define()` with arrow functions without parens (`x => x`) failed, default values and comments broke the names of the parameters, and rest parameters only got one argument
   * fix: inline source maps failed when the `filename` isn't on disk, e.g. with bundlers
