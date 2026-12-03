@@ -1,0 +1,13 @@
+.a
+  button:focus-visible .b
+    foo: bar
+  form:focus-within > .b
+    foo: bar
+  input:user-invalid + .b
+    foo: bar
+  details:open > summary
+    foo: bar
+  video:paused
+    foo: bar
+
+.a{cursor:default;animation-play-state:paused;scroll-marker-group:after}

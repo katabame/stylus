@@ -1,0 +1,5 @@
+.a {
+  background: image-set("a.avif" type("image/avif"), "a.png" 2x type("image/png"));
+  background: -webkit-image-set(url("a.avif") type('image/avif') 1x);
+  foo: 'string';
+}

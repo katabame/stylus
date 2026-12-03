@@ -12,6 +12,16 @@ Unreleased
   * fix: `&` within the strings of attribute selectors was replaced with the parent selector: `[href*="?a&b"]`
   * fix: `/*! */` comments of rules with declarations were output twice, within the rule and after it
   * fix: `stylus.convertCSS()` lost the backslashes of selectors (`.sm\:flex`), output vendor-prefixed `@keyframes` as unprefixed ones, and output empty rules as invalid Stylus. Empty rules are now dropped
+  * fix: `type()` within `image-set()` was evaluated as the built-in function: `image-set("a.avif" type("image/avif"))` output `'string'` instead of the type
+  * fix: `/` between the radii of `inset()`, `rect()` and `xywh()` was a division: `inset(0 round 10px / 20px)` output `inset(0 round 0.5px)`
+  * fix: nested selectors with `:focus-visible`, `:focus-within`, `:user-invalid`, `:autofill`, `details:open`, `video:paused`... were parsed as properties: `button:focus-visible > .icon` within a rule failed or output `button: ;`
+  * fix: in minified CSS, values named like a pseudo-class failed to parse: `a{scroll-marker-group:after}`
+  * fix: nested blocks without indentation nor a space before `{` failed to parse (`expected "}", got "newline"`), and frames of `@keyframes` were dropped
+  * fix: `@supports at-rule(@layer)` failed with an internal error
+  * fix: Tailwind CSS: `--color-*: initial` and `a{@apply b c}` failed to parse, and `@variant` within a rule lost its selector
+  * fix: `sin()`, `cos()` and `tan()` took angles in `turn` and `grad` as radians: `sin(0.25turn)` was 0.247 instead of 1
+  * feat: `range()` with a negative step returns a descending list: `range(10, 1, -3)` is `10 7 4 1`. `range(1, 10, -1)` never ended
+  * fix: built-in functions failed with internal errors (`Cannot read properties of undefined`): color functions like `alpha()` and `red()` with other values report them, `slice()` accepts lists with a single value, and `basename()`, `dirname()` and `extname()` accept identifiers
 
 0.6.1 / 2026-12-03
 ===================

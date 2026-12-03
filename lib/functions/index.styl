@@ -51,12 +51,23 @@ radians-to-degrees(angle)
 degrees-to-radians(angle)
   angle * (PI / 180)
 
+// angle in radians, without unit: numbers are in radians
+-radians(n)
+  if unit(n) == 'deg'
+    degrees-to-radians(unit(n, ''))
+  else if unit(n) == 'turn'
+    degrees-to-radians(unit(n, '') * 360)
+  else if unit(n) == 'grad'
+    degrees-to-radians(unit(n, '') * 0.9)
+  else
+    unit(n, '')
+
 sin(n)
-  n = unit(n) == 'deg' ? degrees-to-radians(unit(n, '')) : unit(n, '')
+  n = -radians(n)
   round(math(n, 'sin'), 9)
 
 cos(n)
-  n = unit(n) == 'deg' ? degrees-to-radians(unit(n, '')) : unit(n, '')
+  n = -radians(n)
   round(math(n, 'cos'), 9)
 
 // Rounding Math functions

@@ -1,0 +1,20 @@
+.a button:focus-visible .b {
+  foo: bar;
+}
+.a form:focus-within > .b {
+  foo: bar;
+}
+.a input:user-invalid + .b {
+  foo: bar;
+}
+.a details:open > summary {
+  foo: bar;
+}
+.a video:paused {
+  foo: bar;
+}
+.a {
+  cursor: default;
+  animation-play-state: paused;
+  scroll-marker-group: after;
+}
