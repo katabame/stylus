@@ -17,6 +17,9 @@ var cases = {
   'unclosed attribute selector at the end': ['a.button\ninput[typ', ''],
   // ran out of memory
   'unclosed block with an interpolation': ['.a { .{b} ', 'got "eos"'],
+  'missing operand of not': ['.a\n  b: not\n', 'missing operand'],
+  'missing condition of a ternary': [' ? color: red\n', 'missing condition'],
+  'block without selector': ['{ display: block }', 'expected a selector'],
   // not joined to the value of `color`
   'selector indented below a property': ['.a\n  color: red\n    .b\n      color: blue\n', 'unexpected "indent"']
 };
@@ -54,6 +57,16 @@ describe('invalid arguments of built-in functions', function () {
       (function () {
         stylus('a\n  b: ' + call).render();
       }).should.throw(cases[call]);
+    });
+  });
+});
+
+describe('@extend', function () {
+  it('reports its use outside of a rule', function () {
+    ['@extend .a', '@media print\n  @extend .a'].forEach(function (src) {
+      (function () {
+        stylus(src).render();
+      }).should.throw('@extend must be used within a rule');
     });
   });
 });

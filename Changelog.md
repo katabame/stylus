@@ -33,6 +33,7 @@ Unreleased
   * fix: rules with many `if`, `for` and mixins were evaluated again from their start after each of them, which took quadratic time
   * fix: an unclosed block with an interpolation (`.a { .{b} `) ran out of memory
   * fix: thousands of blank lines failed with `Maximum call stack size exceeded`
+  * fix: internal errors of `@extend` outside of a rule, `not` and `?` without operand, blocks without selector, declarations without selector in nested media queries and `current-media()` outside of a block
 
 0.6.1 / 2026-12-03
 ===================
