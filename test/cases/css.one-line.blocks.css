@@ -1,0 +1,45 @@
+.base,
+.a,
+.a .b {
+  g: h;
+}
+/* empty rules */
+@layer u {
+  .b {
+    c: d;
+  }
+}
+.a {
+  c: d;
+}
+a {
+  b: c;
+  i: j;
+}
+/* mixins, @extend and statements */
+.a {
+  x: y;
+}
+.a .b {
+  x: y;
+  c: d;
+}
+.a {
+  c: d;
+}
+.a {
+  b: c;
+}
+.a {
+  b: c;
+  d: e;
+}
+.a {
+  b: c;
+  d-1: 1;
+  d-2: 2;
+}
+/* empty objects */
+.a {
+  b: 0;
+}

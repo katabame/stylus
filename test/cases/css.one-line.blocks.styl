@@ -1,0 +1,19 @@
+m()
+  x: y
+
+.base{g:h}
+/* empty rules */
+@layer u{.a{}.b{c:d}}
+.a{.b{}c:d}
+a{b:c;d{}e f{}g,h{}i:j}
+/* mixins, @extend and statements */
+.a { m(); }
+.a { .b { m(); c: d; } }
+.a { @extend .base }
+.a { c: d; .b { @extend .base } }
+.a { b: c; if false { d: e } }
+.a { b: c; if true { d: e } }
+.a { b: c; for i in 1 2 { d-{i}: i } }
+/* empty objects */
+o = {}
+.a { b: length(o) }
