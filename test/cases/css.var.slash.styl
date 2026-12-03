@@ -1,0 +1,8 @@
+n = 10px
+.a
+  font: var(--font, normal 11px/1.5 serif)
+  aspect-ratio: var(--ratio, 16 / 9)
+  grid-area: env(area, 1 / 2)
+  foo: var(--a, var(--b, 1/2))
+  foo: var(--a, (n / 2)) (n / 2)
+  foo: calc(var(--a, 1px) / 2)
