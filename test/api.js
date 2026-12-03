@@ -93,4 +93,11 @@ describe('api', function () {
       style.render().should.contain('b: 1 2 3;');
     });
   });
+
+  it('gives errors of plugins to the callback', function () {
+    var message;
+    stylus('.a\n  b: c\n', { use: function () { throw new Error('plugin error'); } })
+      .render(function (err) { message = err.message; });
+    message.should.equal('plugin error');
+  });
 });
