@@ -14,6 +14,8 @@ Unreleased
   * fix: `stylus.convertCSS()` lost the backslashes of selectors (`.sm\:flex`), output vendor-prefixed `@keyframes` as unprefixed ones, and output empty rules as invalid Stylus. Empty rules are now dropped
   * fix: `type()` within `image-set()` was evaluated as the built-in function: `image-set("a.avif" type("image/avif"))` output `'string'` instead of the type
   * fix: `/` between the radii of `inset()`, `rect()` and `xywh()` was a division: `inset(0 round 10px / 20px)` output `inset(0 round 0.5px)`
+  * fix: nested selectors with `:focus-visible`, `:focus-within`, `:user-invalid`, `:autofill`, `details:open`, `video:paused`... were parsed as properties: `button:focus-visible > .icon` within a rule failed or output `button: ;`
+  * fix: in minified CSS, values named like a pseudo-class failed to parse: `a{scroll-marker-group:after}`
 
 0.6.1 / 2026-12-03
 ===================
