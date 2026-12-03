@@ -1,0 +1,11 @@
+.a {
+  filter: progid:DXImageTransform.Microsoft.Alpha(Opacity=50) progid:DXImageTransform.Microsoft.gradient(startColorstr='#80000000', endColorstr='#80000000');
+  color: #f00;
+}
+.b {
+  filter: progid:DXImageTransform.Microsoft.Alpha(Opacity=50);
+  color: #f00;
+}
+.progid:hover {
+  color: #f00;
+}

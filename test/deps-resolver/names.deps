@@ -1,0 +1,6 @@
+test/deps-resolver/names/index.styl
+test/deps-resolver/names/first/index.styl
+test/deps-resolver/names/first/text.styl
+test/deps-resolver/names/text/index.styl
+test/deps-resolver/names/node_modules/dep-names/a.styl
+test/deps-resolver/names/first/lazy.styl

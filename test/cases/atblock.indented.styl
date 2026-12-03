@@ -1,0 +1,22 @@
+foo = @block
+  width: 20px
+.a
+  {foo}
+  color: red
+
+bar = @block
+
+  height: 20px
+
+.b
+  {bar}
+
+mixin(block)
+  {block}
+
+baz = @block
+  top: 0
+left = 1px
+.c
+  mixin(baz)
+  left: left

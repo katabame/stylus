@@ -44,6 +44,11 @@ Unreleased
   * fix: `compress` output rounding errors: `.30000000000000004px` instead of `.3px`
   * fix: rules extending themselves or each other failed with `Maximum call stack size exceeded`
   * fix: `b: [1]` failed with an internal error
+  * fix: rules after an indented `@block` failed to parse (`foo = @block` without braces)
+  * fix: `deps()` missed or confused files with the same name in different directories (`@import 'text'` found `normalize/text.styl` instead of `text/index.styl`), and missed files of packages imported with their extension
+  * fix: `filter: progid:...` failed to parse
+  * fix: `deno.lock` is no longer published in the package
+  * fix: assignments to a value (`1px = 2`) failed with an internal error or output a wrong value
 
 0.6.1 / 2026-12-03
 ===================
