@@ -38,6 +38,7 @@ Unreleased
   * fix: inline source maps failed when the `filename` isn't on disk, e.g. with bundlers
   * fix: `json()` reads files with a byte order mark
   * fix: grid line names without a space before them failed to parse, as in minified CSS: `grid-template-columns:[a] 1fr[b]`
+  * fix: declarations without value broke the next one: `color: ; width: 1px` output `color` and `width: 1px` without separator. They are dropped
 
 0.6.1 / 2026-12-03
 ===================
