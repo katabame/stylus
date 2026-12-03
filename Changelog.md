@@ -11,6 +11,7 @@ Unreleased
   * fix: one-line blocks: `.a { mixin(); }`, `.a { @extend .b }` and empty nested rules (`.a { .b {} }`) failed to parse, and `if`, `unless` and `for` after a `;` applied to the declaration before it: `.a { b: c; if false { d: e } }` output nothing
   * fix: `&` within the strings of attribute selectors was replaced with the parent selector: `[href*="?a&b"]`
   * fix: `/*! */` comments of rules with declarations were output twice, within the rule and after it
+  * fix: `stylus.convertCSS()` lost the backslashes of selectors (`.sm\:flex`), output vendor-prefixed `@keyframes` as unprefixed ones, and output empty rules as invalid Stylus. Empty rules are now dropped
 
 0.6.1 / 2026-12-03
 ===================
