@@ -68,4 +68,43 @@ describe('api', function () {
   it('thousands of blank lines', function () {
     stylus('.a\n  b: c\n' + '\n'.repeat(20000) + '  d: e\n').render().should.contain('d: e;');
   });
+
+  describe('repeated renders', function () {
+    it('leave the given options as they are', function () {
+      var options = { paths: ['a'], imports: [], globals: {}, functions: {} };
+      for (var i = 0; i < 3; i++) {
+        stylus('.a\n  b: c\n', options).include('b').define('d', 1).define('e', function () {}).render();
+      }
+      options.should.eql({ paths: ['a'], imports: [], globals: {}, functions: {} });
+    });
+
+    it('of a renderer add its plugins and paths once', function () {
+      var calls = 0
+        , style = stylus('.a\n  b: c\n', { use: function (style) { ++calls; style.include('a'); } });
+      style.render();
+      style.render();
+      calls.should.equal(1);
+      style.options.paths.should.eql(['a']);
+    });
+
+    it('of a renderer start with the defined values', function () {
+      var style = stylus('push(list, 3)\n.a\n  b: list\n').define('list', [1, 2]);
+      style.render().should.contain('b: 1 2 3;');
+      style.render().should.contain('b: 1 2 3;');
+    });
+  });
+
+  it('gives errors of plugins to the callback', function () {
+    var message;
+    stylus('.a\n  b: c\n', { use: function () { throw new Error('plugin error'); } })
+      .render(function (err) { message = err.message; });
+    message.should.equal('plugin error');
+  });
+
+  it('frees the keys of the entries removed from the memory cache', function () {
+    var MemoryCache = require('../lib/cache/memory')
+      , cache = new MemoryCache({ 'cache limit': 2 });
+    for (var i = 0; i < 10; i++) cache.set('key' + i, new stylus.nodes.Null);
+    Object.keys(cache._cache).length.should.equal(cache.length);
+  });
 });

@@ -49,6 +49,10 @@ Unreleased
   * fix: `filter: progid:...` failed to parse
   * fix: `deno.lock` is no longer published in the package
   * fix: assignments to a value (`1px = 2`) failed with an internal error or output a wrong value
+  * fix: rendering with the same `options` object was slower each time (6ms, then 38ms after 200 renders): it's no longer changed
+  * fix: rendering again with the same renderer kept the changes to the values given to `define()`, e.g. with `push()`, and added its plugins, imports and paths again
+  * fix: errors of plugins and of the `compile` function of the middleware were thrown instead of given to the callback, which could stop the server
+  * fix: the memory cache kept the keys of the entries it removed
 
 0.6.1 / 2026-12-03
 ===================

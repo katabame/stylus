@@ -118,6 +118,17 @@ describe('middleware', function() {
       });
     });
 
+    it('passes errors of the compile function to next()', function(done){
+      stylus.middleware({
+        src: __dirname,
+        dest: __dirname,
+        compile: function() { throw new Error('compile error'); }
+      })({ method: 'GET', url: '/test.css' }, res, function(err) {
+        err.message.should.equal('compile error');
+        done();
+      });
+    });
+
     it('should generate a sourcemap', function(done){
       var req = { method: 'GET', url: '/test.css' }
         , path;
