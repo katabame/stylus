@@ -97,4 +97,28 @@ describe('cli', function () {
     res.status.should.equal(0);
     res.stdout.trim().should.equal('/* line 3 : stdin */\n.a {\n  color: #f00;\n}');
   });
+
+  it('--watch compiles a file again once its first error is fixed', function (done) {
+    var file = join(dir, 'a.styl')
+      , output = ''
+      , fixed = false;
+    fs.writeFileSync(file, 'a\n  b: (\n');
+    var child = spawn(process.execPath, [bin, '--watch', 'a.styl'], { cwd: dir });
+    child.stdout.on('data', function (chunk) {
+      output += chunk;
+      if (!fixed && ~output.indexOf('watching')) {
+        fixed = true;
+        // a later mtime, whatever the resolution of the file system
+        setTimeout(function () {
+          fs.writeFileSync(file, 'a\n  b: c\n');
+          fs.utimesSync(file, new Date, new Date(Date.now() + 5000));
+        }, 500);
+      }
+      if (~output.indexOf('compiled')) child.kill();
+    });
+    child.on('close', function () {
+      output.should.contain('compiled');
+      done();
+    });
+  });
 });

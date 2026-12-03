@@ -749,6 +749,8 @@ function compileFile(file) {
           watchImports(file, options._imports);
           if (err) {
             fail(err);
+            // compile it again once it's fixed
+            watch(file, file);
           } else {
             writeFile(file, css);
             // write sourcemap
