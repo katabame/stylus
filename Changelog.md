@@ -18,6 +18,7 @@ Unreleased
   * fix: in minified CSS, values named like a pseudo-class failed to parse: `a{scroll-marker-group:after}`
   * fix: nested blocks without indentation nor a space before `{` failed to parse (`expected "}", got "newline"`), and frames of `@keyframes` were dropped
   * fix: `@supports at-rule(@layer)` failed with an internal error
+  * fix: Tailwind CSS: `--color-*: initial` and `a{@apply b c}` failed to parse, and `@variant` within a rule lost its selector
 
 0.6.1 / 2026-12-03
 ===================
