@@ -11,6 +11,25 @@ var stylus = require('../')
 require('chai').should();
 
 describe('api', function () {
+  describe('define()', function () {
+    function call(args, fn) {
+      return stylus('.a\n  b: f(' + args + ')\n').define('f', fn).render();
+    }
+
+    it('arrow functions without parens', function () {
+      call('1px', x => x).should.contain('b: 1px;');
+    });
+
+    it('parameters with default values and comments', function () {
+      call('1px, 2px', function (a = (1), /* b, c */ d = 'x, y') { return d; }).should.contain('b: 2px;');
+      call('b: 1px, a: 2px', function (a = 3, b = 4) { return a; }).should.contain('b: 2px;');
+    });
+
+    it('rest parameters', function () {
+      call('1, 2, 3', (a, ...rest) => rest.length).should.contain('b: 2;');
+    });
+  });
+
   it('keeps @require of CSS files followed by a mixin', function () {
     var dir = fs.mkdtempSync(join(os.tmpdir(), 'stylus-api-'));
     try {
