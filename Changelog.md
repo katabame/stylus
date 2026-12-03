@@ -5,6 +5,7 @@ Unreleased
   * fix: `url()` with double quotes in its value, e.g. `url('data:image/svg+xml,<svg xmlns="...">')`, was output between double quotes, which is invalid CSS
   * fix: `compress` removed the unit of zeros where it's required: `clamp(0px, 5vw, 1rem)` (`clamp(0,5vw,1rem)` is invalid), custom properties (`--gap: 0px` used in `calc()`), fallback values, `@property` and units other than lengths (`0turn`, `0dppx`)
   * fix: `compress` removed the `;` between the declarations of an at-rule and its nested rules: `@page{margin:1cm@top-left{...}}`
+  * fix: numbers in scientific notation were split: `1e5px` was output `1e 5px`
 
 0.6.1 / 2026-12-03
 ===================

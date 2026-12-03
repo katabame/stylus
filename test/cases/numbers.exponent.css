@@ -1,0 +1,8 @@
+.a {
+  width: 100000px;
+  margin: 0.001px -150px;
+  width: clamp(0px, (100vw - 100%) * 100000, 1px);
+  --radius: 1000px;
+  foo: 2em 1ex 1001;
+  color: #1e3;
+}
