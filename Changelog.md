@@ -36,6 +36,7 @@ Unreleased
   * fix: internal errors of `@extend` outside of a rule, `not` and `?` without operand, blocks without selector, declarations without selector in nested media queries and `current-media()` outside of a block
   * fix: `define()` with arrow functions without parens (`x => x`) failed, default values and comments broke the names of the parameters, and rest parameters only got one argument
   * fix: inline source maps failed when the `filename` isn't on disk, e.g. with bundlers
+  * fix: `json()` reads files with a byte order mark
 
 0.6.1 / 2026-12-03
 ===================

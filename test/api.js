@@ -37,6 +37,16 @@ describe('api', function () {
     map.sourcesContent.should.eql([src]);
   });
 
+  it('json() reads files with a byte order mark', function () {
+    var dir = fs.mkdtempSync(join(os.tmpdir(), 'stylus-api-'));
+    try {
+      fs.writeFileSync(join(dir, 'a.json'), '﻿{"a":"1px"}');
+      stylus('json("a.json")\n.a\n  b: a\n', { paths: [dir] }).render().should.contain('b: 1px;');
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
   it('keeps @require of CSS files followed by a mixin', function () {
     var dir = fs.mkdtempSync(join(os.tmpdir(), 'stylus-api-'));
     try {
