@@ -1,0 +1,10 @@
+// lists with a single value
+.a
+  foo: slice((10px), 0, 1)
+  foo: length(slice((10px), 1))
+// identifiers as paths
+.a
+  foo: basename(foo) dirname(foo)
+// same colors
+.a
+  foo: transparentify(#000, #000)

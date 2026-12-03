@@ -37,3 +37,21 @@ describe('errors', function () {
     });
   });
 });
+
+describe('invalid arguments of built-in functions', function () {
+  var cases = {
+    'alpha(foo)': 'expected rgba or hsla, but got ident:foo',
+    'red(var(--x), 10)': 'expected rgba or hsla',
+    'hue(10px, 10deg)': 'expected rgba or hsla',
+    'pathjoin("a", 1)': 'expected string, ident or literal',
+    'math(1, "foo")': 'unknown math function "foo"'
+  };
+
+  Object.keys(cases).forEach(function (call) {
+    it(call, function () {
+      (function () {
+        stylus('a\n  b: ' + call).render();
+      }).should.throw(cases[call]);
+    });
+  });
+});
