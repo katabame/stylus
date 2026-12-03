@@ -39,6 +39,7 @@ Unreleased
   * fix: `json()` reads files with a byte order mark
   * fix: grid line names without a space before them failed to parse, as in minified CSS: `grid-template-columns:[a] 1fr[b]`
   * fix: declarations without value broke the next one: `color: ; width: 1px` output `color` and `width: 1px` without separator. They are dropped
+  * fix: undefined block mixins (`+foo()`) output `foo()`, which broke the next declaration or rule, and the previous one with `compress`. They output nothing, like `foo()`
 
 0.6.1 / 2026-12-03
 ===================
