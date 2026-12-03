@@ -13,6 +13,7 @@ Unreleased
   * fix: `/*! */` comments of rules with declarations were output twice, within the rule and after it
   * fix: `stylus.convertCSS()` lost the backslashes of selectors (`.sm\:flex`), output vendor-prefixed `@keyframes` as unprefixed ones, and output empty rules as invalid Stylus. Empty rules are now dropped
   * fix: `type()` within `image-set()` was evaluated as the built-in function: `image-set("a.avif" type("image/avif"))` output `'string'` instead of the type
+  * fix: `/` between the radii of `inset()`, `rect()` and `xywh()` was a division: `inset(0 round 10px / 20px)` output `inset(0 round 0.5px)`
 
 0.6.1 / 2026-12-03
 ===================
