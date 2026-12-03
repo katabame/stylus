@@ -1,0 +1,8 @@
+.a {
+  font: var(--font, normal 11px/1.5 serif);
+  aspect-ratio: var(--ratio, 16/9);
+  grid-area: env(area, 1/2);
+  foo: var(--a, var(--b, 1/2));
+  foo: var(--a, 5px) 5px;
+  foo: calc(var(--a, 1px) / 2);
+}

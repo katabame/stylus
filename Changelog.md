@@ -1,3 +1,18 @@
+Unreleased
+===================
+  * fix: minified nested CSS failed to parse (`unexpected "eos"`) when a rule starting with `&` follows another one: `.a{&:hover{b:c}&:focus{d:e}}`. Libraries such as daisyUI can be compiled
+  * fix: `@media` within `@layer`, `@supports`, `@container`... within `@media` was moved out of the at-rule, which was lost: `@media print { @layer a { @media (hover) { ... } } }` output `@media print and (hover)` without the layer. So was `@media` within `@media` directly in an at-rule. They're now output nested
+  * fix: `url()` with double quotes in its value, e.g. `url('data:image/svg+xml,<svg xmlns="...">')`, was output between double quotes, which is invalid CSS
+  * fix: `compress` removed the unit of zeros where it's required: `clamp(0px, 5vw, 1rem)` (`clamp(0,5vw,1rem)` is invalid), custom properties (`--gap: 0px` used in `calc()`), fallback values, `@property` and units other than lengths (`0turn`, `0dppx`)
+  * fix: `compress` removed the `;` between the declarations of an at-rule and its nested rules: `@page{margin:1cm@top-left{...}}`
+  * fix: numbers in scientific notation were split: `1e5px` was output `1e 5px`
+  * fix: `/` in the fallback value of `var()`, `env()` and `attr()` is a separator, as in property values: `var(--font, 12px/1.5 serif)` was computed as `8px serif`. Wrap divisions in parens: `var(--a, (n / 2))`
+  * fix: custom properties whose value is only punctuation, e.g. `--leader: .` or `--separator: /`, failed to parse or were empty
+  * fix: one-line blocks: `.a { mixin(); }`, `.a { @extend .b }` and empty nested rules (`.a { .b {} }`) failed to parse, and `if`, `unless` and `for` after a `;` applied to the declaration before it: `.a { b: c; if false { d: e } }` output nothing
+  * fix: `&` within the strings of attribute selectors was replaced with the parent selector: `[href*="?a&b"]`
+  * fix: `/*! */` comments of rules with declarations were output twice, within the rule and after it
+  * fix: `stylus.convertCSS()` lost the backslashes of selectors (`.sm\:flex`), output vendor-prefixed `@keyframes` as unprefixed ones, and output empty rules as invalid Stylus. Empty rules are now dropped
+
 0.6.1 / 2026-12-03
 ===================
   * fix: units of CSS Values 4 (`cqi`, `cqw`... `lh`, `rlh`, `cap`, `ic`, `rex`, `rch`, `rcap`, `ric`, `Q`) after a parenthesized expression were output with a space: `(n)cqi` was `3 cqi`

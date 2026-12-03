@@ -1,0 +1,24 @@
+.a
+  @media (min-width: 1px)
+    @layer x
+      b: c
+      @media (hover)
+        d: e
+        &:hover
+          f: g
+
+@media (min-width: 1px)
+  @supports (display: grid)
+    @media (hover)
+      .a
+        b: c
+
+@layer x
+  @media print
+    @media (hover)
+      .a
+        b: c
+  .a
+    @media print
+      @media (hover)
+        b: c

@@ -1,0 +1,19 @@
+a:hover {}
+
+@media print {
+  a {}
+}
+
+@layer base {}
+
+b {
+  &:hover {}
+  c: d;
+}
+
+@-webkit-keyframes x {
+  from {}
+  to {
+    a: b;
+  }
+}

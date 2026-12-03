@@ -159,7 +159,7 @@ width: ((100% - 10px) / 3)
 
 Within CSS math functions (`clamp()`, `min()`, `max()`, `round()`...), such arithmetic is kept as is: `clamp(1rem, 1vw + 1rem, 2rem)`. In media queries `em` and `rem` are the same unit: `@media (min-width: 40em + 1rem)` yields `41em`.
 
-As `/` is a separator in property values (`font: 12px/1.5`), wrap divisions in parens: `50% - (var(--w) / 2)`, `((100% - 10px) / 3)`.
+As `/` is a separator in property values (`font: 12px/1.5`), wrap divisions in parens: `50% - (var(--w) / 2)`, `((100% - 10px) / 3)`. So it is in the fallback values of `var()`, `env()` and `attr()`: `font: var(--font, 12px/1.5 serif)`.
 
 ```stylus
 15px - 5px

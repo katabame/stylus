@@ -1,0 +1,11 @@
+.a {
+  b: c;
+/* kept */
+}
+.a {
+/* kept */
+  b: c;
+}
+.a:hover {
+  d: e;
+}
