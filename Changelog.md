@@ -27,6 +27,7 @@ Unreleased
   * fix: variables whose value is their own name (`auto = auto`, `foo = convert('foo')`) failed with `Maximum call stack size exceeded` when used: they are the CSS keyword
   * fix: `--watch` didn't watch files whose first compilation failed
   * fix: `--sourcemap` with `--ext` linked a source map that doesn't exist
+  * fix: the command line reports missing arguments and plugins without the JavaScript stack
 
 0.6.1 / 2026-12-03
 ===================

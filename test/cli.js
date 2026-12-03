@@ -98,6 +98,19 @@ describe('cli', function () {
     res.stdout.trim().should.equal('/* line 3 : stdin */\n.a {\n  color: #f00;\n}');
   });
 
+  it('reports missing arguments and plugins without the JavaScript stack', function () {
+    [
+      [['--out'], '--out <dir> required\n'],
+      [['help'], 'help <property> required\n'],
+      [['--use', './missing', 'a.styl'], 'plugin ./missing not found\n']
+    ].forEach(function (test) {
+      fs.writeFileSync(join(dir, 'a.styl'), 'a\n  b: c\n');
+      var res = stylus(test[0], '', dir);
+      res.stderr.should.equal(test[1]);
+      res.status.should.equal(1);
+    });
+  });
+
   it('--sourcemap links the source map with --ext', function () {
     fs.writeFileSync(join(dir, 'a.styl'), 'a\n  b: c\n');
     stylus(['--sourcemap', '--ext', '.wxss', 'a.styl'], '', dir);
