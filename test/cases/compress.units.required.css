@@ -1,0 +1,1 @@
+.a{width:clamp(0px,5vw,1rem);width:max(0px,1vw);--gap:0px;padding:var(--gap,0px);margin:0 0;foo:0turn 0dppx 0rad 0%}@property --x{syntax:"<length>";inherits:false;initial-value:0px}
