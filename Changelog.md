@@ -17,6 +17,7 @@ Unreleased
   * fix: nested selectors with `:focus-visible`, `:focus-within`, `:user-invalid`, `:autofill`, `details:open`, `video:paused`... were parsed as properties: `button:focus-visible > .icon` within a rule failed or output `button: ;`
   * fix: in minified CSS, values named like a pseudo-class failed to parse: `a{scroll-marker-group:after}`
   * fix: nested blocks without indentation nor a space before `{` failed to parse (`expected "}", got "newline"`), and frames of `@keyframes` were dropped
+  * fix: `@supports at-rule(@layer)` failed with an internal error
 
 0.6.1 / 2026-12-03
 ===================
