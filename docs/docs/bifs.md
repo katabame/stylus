@@ -210,7 +210,7 @@ lighten(#2c2c2c, 30)
 // => #787878
 
 lighten(#2c2c2c, 30%)
-// => #393939
+// => #6b6b6b
 ```
 
 ### darken(color, amount)
@@ -242,7 +242,7 @@ Saturate the given `color` by `amount`.
 
 ```stylus
 saturate(#c33, 40%)
-// => #f00
+// => #eb1414
 ```
 
 ### complement(color)
@@ -281,7 +281,7 @@ Gives the grayscale equivalent of the given color. Equivalent to `desaturate(col
 
 ```stylus
 grayscale(#fd0cc7)
-// => #0cfd42
+// => #858585
 ```
 
 ### mix(color1, color2[, amount])
@@ -340,7 +340,7 @@ The main key in the returned object is `ratio`, it also have `min` and `max` val
 contrast(#000, #fff).ratio
 // => 21
 contrast(#000, rgba(#FFF, 0.5))
-// => { "ratio": "13.15;", "error": "-7.85", "min": "5.3", "max": "21" }
+// => { "ratio": "13.15", "error": "7.85", "min": "5.3", "max": "21" }
 ```
 
 ### transparentify(top[, bottom, alpha])
