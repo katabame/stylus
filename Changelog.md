@@ -46,6 +46,7 @@ Unreleased
   * fix: `b: [1]` failed with an internal error
   * fix: rules after an indented `@block` failed to parse (`foo = @block` without braces)
   * fix: `deps()` missed or confused files with the same name in different directories (`@import 'text'` found `normalize/text.styl` instead of `text/index.styl`), and missed files of packages imported with their extension
+  * fix: `filter: progid:...` failed to parse
 
 0.6.1 / 2026-12-03
 ===================
