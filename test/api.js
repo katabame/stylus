@@ -68,4 +68,14 @@ describe('api', function () {
   it('thousands of blank lines', function () {
     stylus('.a\n  b: c\n' + '\n'.repeat(20000) + '  d: e\n').render().should.contain('d: e;');
   });
+
+  describe('repeated renders', function () {
+    it('leave the given options as they are', function () {
+      var options = { paths: ['a'], imports: [], globals: {}, functions: {} };
+      for (var i = 0; i < 3; i++) {
+        stylus('.a\n  b: c\n', options).include('b').define('d', 1).define('e', function () {}).render();
+      }
+      options.should.eql({ paths: ['a'], imports: [], globals: {}, functions: {} });
+    });
+  });
 });

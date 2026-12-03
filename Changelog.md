@@ -49,6 +49,7 @@ Unreleased
   * fix: `filter: progid:...` failed to parse
   * fix: `deno.lock` is no longer published in the package
   * fix: assignments to a value (`1px = 2`) failed with an internal error or output a wrong value
+  * fix: rendering with the same `options` object was slower each time (6ms, then 38ms after 200 renders): it's no longer changed
 
 0.6.1 / 2026-12-03
 ===================
