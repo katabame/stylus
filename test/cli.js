@@ -97,4 +97,48 @@ describe('cli', function () {
     res.status.should.equal(0);
     res.stdout.trim().should.equal('/* line 3 : stdin */\n.a {\n  color: #f00;\n}');
   });
+
+  it('reports missing arguments and plugins without the JavaScript stack', function () {
+    [
+      [['--out'], '--out <dir> required\n'],
+      [['help'], 'help <property> required\n'],
+      [['--use', './missing', 'a.styl'], 'plugin ./missing not found\n']
+    ].forEach(function (test) {
+      fs.writeFileSync(join(dir, 'a.styl'), 'a\n  b: c\n');
+      var res = stylus(test[0], '', dir);
+      res.stderr.should.equal(test[1]);
+      res.status.should.equal(1);
+    });
+  });
+
+  it('--sourcemap links the source map with --ext', function () {
+    fs.writeFileSync(join(dir, 'a.styl'), 'a\n  b: c\n');
+    stylus(['--sourcemap', '--ext', '.wxss', 'a.styl'], '', dir);
+    fs.readFileSync(join(dir, 'a.wxss'), 'utf8').should.contain('sourceMappingURL=a.wxss.map');
+    JSON.parse(fs.readFileSync(join(dir, 'a.wxss.map'), 'utf8')).file.should.equal('a.wxss');
+  });
+
+  it('--watch compiles a file again once its first error is fixed', function (done) {
+    var file = join(dir, 'a.styl')
+      , output = ''
+      , fixed = false;
+    fs.writeFileSync(file, 'a\n  b: (\n');
+    var child = spawn(process.execPath, [bin, '--watch', 'a.styl'], { cwd: dir });
+    child.stdout.on('data', function (chunk) {
+      output += chunk;
+      if (!fixed && ~output.indexOf('watching')) {
+        fixed = true;
+        // a later mtime, whatever the resolution of the file system
+        setTimeout(function () {
+          fs.writeFileSync(file, 'a\n  b: c\n');
+          fs.utimesSync(file, new Date, new Date(Date.now() + 5000));
+        }, 500);
+      }
+      if (~output.indexOf('compiled')) child.kill();
+    });
+    child.on('close', function () {
+      output.should.contain('compiled');
+      done();
+    });
+  });
 });

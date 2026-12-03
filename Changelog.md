@@ -22,6 +22,21 @@ Unreleased
   * fix: `sin()`, `cos()` and `tan()` took angles in `turn` and `grad` as radians: `sin(0.25turn)` was 0.247 instead of 1
   * feat: `range()` with a negative step returns a descending list: `range(10, 1, -3)` is `10 7 4 1`. `range(1, 10, -1)` never ended
   * fix: built-in functions failed with internal errors (`Cannot read properties of undefined`): color functions like `alpha()` and `red()` with other values report them, `slice()` accepts lists with a single value, and `basename()`, `dirname()` and `extname()` accept identifiers
+  * fix: line comments ending with `and` or `or` commented out the next line: `// this and` removed the declaration below
+  * fix: source maps and error messages pointed to wrong lines after comments on the line of a declaration, and after selectors, lists and hashes on several lines with blank lines or comments between them
+  * fix: variables whose value is their own name (`auto = auto`, `foo = convert('foo')`) failed with `Maximum call stack size exceeded` when used: they are the CSS keyword
+  * fix: `--watch` didn't watch files whose first compilation failed
+  * fix: `--sourcemap` with `--ext` linked a source map that doesn't exist
+  * fix: the command line reports missing arguments and plugins without the JavaScript stack
+  * fix: undefined mixins called with the result of a function, e.g. `gradient(rgba(0,0,0,.5))`, removed the declarations before them and output the colors
+  * fix: `@require` of CSS files within a rule was lost when followed by `if`, `for` or a mixin
+  * fix: rules with many `if`, `for` and mixins were evaluated again from their start after each of them, which took quadratic time
+  * fix: an unclosed block with an interpolation (`.a { .{b} `) ran out of memory
+  * fix: thousands of blank lines failed with `Maximum call stack size exceeded`, and took quadratic time
+  * fix: internal errors of `@extend` outside of a rule, `not` and `?` without operand, blocks without selector, declarations without selector in nested media queries and `current-media()` outside of a block
+  * fix: `define()` with arrow functions without parens (`x => x`) failed, default values and comments broke the names of the parameters, and rest parameters only got one argument
+  * fix: inline source maps failed when the `filename` isn't on disk, e.g. with bundlers
+  * fix: `json()` reads files with a byte order mark
 
 0.6.1 / 2026-12-03
 ===================

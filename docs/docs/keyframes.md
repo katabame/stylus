@@ -10,12 +10,12 @@ Stylus supports `@keyframes` both with curly braces or without them, you can als
 ```stylus
 $keyframe-name = pulse
 @keyframes {$keyframe-name}
-  for i in 0..10
-    {10% * i}
-      opacity (i/10)
+  for i in 0..5
+    {20% * i}
+      opacity (i/5)
 ```
 
-Yielding (expanded prefixes ommited):
+Yielding:
 
 ```css
 @keyframes pulse {

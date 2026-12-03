@@ -287,20 +287,20 @@ while (args.length) {
       break;
     case '--sourcemap-root':
       var url = args.shift();
-      if (!url) throw new Error('--sourcemap-root <url> required');
+      if (!url) fatal(new Error('--sourcemap-root <url> required'));
       sourcemap = sourcemap || {};
       sourcemap.sourceRoot = url;
       break;
     case '--sourcemap-base':
       var path = args.shift();
-      if (!path) throw new Error('--sourcemap-base <path> required');
+      if (!path) fatal(new Error('--sourcemap-base <path> required'));
       sourcemap = sourcemap || {};
       sourcemap.basePath = path;
       break;
     case '-P':
     case '--prefix':
       prefix = args.shift();
-      if (!prefix) throw new Error('--prefix <prefix> required');
+      if (!prefix) fatal(new Error('--prefix <prefix> required'));
       break;
     case '-p':
     case '--print':
@@ -313,10 +313,10 @@ while (args.length) {
     case '-o':
     case '--out':
       dest = args.shift();
-      if (!dest) throw new Error('--out <dir> required');
+      if (!dest) fatal(new Error('--out <dir> required'));
       break;
     case 'help':
-      var name = args.shift()
+      var name = args.shift() || ''
         , browser = name.split(':');
       if (browser.length > 1) {
         name = [].slice.call(browser, 1).join(':');
@@ -325,7 +325,7 @@ while (args.length) {
         name = browser[0];
         browser = '';
       }
-      if (!name) throw new Error('help <property> required');
+      if (!name) fatal(new Error('help <property> required'));
       help(name);
       break;
     case '--include-css':
@@ -333,7 +333,7 @@ while (args.length) {
       break;
     case '--ext':
       ext = args.shift();
-      if (!ext) throw new Error('--ext <ext> required');
+      if (!ext) fatal(new Error('--ext <ext> required'));
       break;
     case '--disable-cache':
       disableCache = true;
@@ -349,7 +349,7 @@ while (args.length) {
     case '-I':
     case '--include':
       var path = args.shift();
-      if (!path) throw new Error('--include <path> required');
+      if (!path) fatal(new Error('--include <path> required'));
       paths.push(path);
       break;
     case '-w':
@@ -364,13 +364,13 @@ while (args.length) {
     case '--use':
       var options;
       var path = args.shift();
-      if (!path) throw new Error('--use <path> required');
+      if (!path) fatal(new Error('--use <path> required'));
 
       // options
       if ('--with' == args[0]) {
         args.shift();
         options = args.shift();
-        if (!options) throw new Error('--with <options> required');
+        if (!options) fatal(new Error('--with <options> required'));
         options = eval('(' + options + ')');
       }
 
@@ -384,7 +384,7 @@ while (args.length) {
       break;
     case '--import':
       var file = args.shift();
-      if (!file) throw new Error('--import <file> required');
+      if (!file) fatal(new Error('--import <file> required'));
       imports.push(file);
       break;
     case '-r':
@@ -741,7 +741,10 @@ function compileFile(file) {
         var style = stylus(str, options);
         if (includeCSS) style.set('include css', true);
         if (disableCache) style.set('cache', false);
-        if (sourcemap) style.set('sourcemap', sourcemap);
+        if (sourcemap) {
+          sourcemap.ext = ext;
+          style.set('sourcemap', sourcemap);
+        }
 
         usePlugins(style);
         importFiles(style);
@@ -749,6 +752,8 @@ function compileFile(file) {
           watchImports(file, options._imports);
           if (err) {
             fail(err);
+            // compile it again once it's fixed
+            watch(file, file);
           } else {
             writeFile(file, css);
             // write sourcemap
@@ -888,9 +893,17 @@ function usePlugins(style) {
   plugins.forEach(function(plugin){
     var path = plugin.path;
     var options = plugin.options;
-    fn = require(/^\.+\//.test(path) ? resolve(path) : path);
+    var fn;
+    try {
+      fn = require(/^\.+\//.test(path) ? resolve(path) : path);
+    } catch (err) {
+      // the plugin itself is missing, not one of its dependencies
+      if ('MODULE_NOT_FOUND' == err.code && 1 == (err.requireStack || []).length)
+        fatal(new Error('plugin ' + path + ' not found'));
+      throw err;
+    }
     if ('function' != typeof fn) {
-      throw new Error('plugin ' + path + ' does not export a function');
+      fatal(new Error('plugin ' + path + ' does not export a function'));
     }
     style.use(fn(options));
   });
