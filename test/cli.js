@@ -98,6 +98,13 @@ describe('cli', function () {
     res.stdout.trim().should.equal('/* line 3 : stdin */\n.a {\n  color: #f00;\n}');
   });
 
+  it('--sourcemap links the source map with --ext', function () {
+    fs.writeFileSync(join(dir, 'a.styl'), 'a\n  b: c\n');
+    stylus(['--sourcemap', '--ext', '.wxss', 'a.styl'], '', dir);
+    fs.readFileSync(join(dir, 'a.wxss'), 'utf8').should.contain('sourceMappingURL=a.wxss.map');
+    JSON.parse(fs.readFileSync(join(dir, 'a.wxss.map'), 'utf8')).file.should.equal('a.wxss');
+  });
+
   it('--watch compiles a file again once its first error is fixed', function (done) {
     var file = join(dir, 'a.styl')
       , output = ''

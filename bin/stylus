@@ -741,7 +741,10 @@ function compileFile(file) {
         var style = stylus(str, options);
         if (includeCSS) style.set('include css', true);
         if (disableCache) style.set('cache', false);
-        if (sourcemap) style.set('sourcemap', sourcemap);
+        if (sourcemap) {
+          sourcemap.ext = ext;
+          style.set('sourcemap', sourcemap);
+        }
 
         usePlugins(style);
         importFiles(style);

@@ -26,6 +26,7 @@ Unreleased
   * fix: source maps and error messages pointed to wrong lines after comments on the line of a declaration, and after selectors, lists and hashes on several lines with blank lines or comments between them
   * fix: variables whose value is their own name (`auto = auto`, `foo = convert('foo')`) failed with `Maximum call stack size exceeded` when used: they are the CSS keyword
   * fix: `--watch` didn't watch files whose first compilation failed
+  * fix: `--sourcemap` with `--ext` linked a source map that doesn't exist
 
 0.6.1 / 2026-12-03
 ===================
