@@ -44,6 +44,7 @@ Unreleased
   * fix: `compress` output rounding errors: `.30000000000000004px` instead of `.3px`
   * fix: rules extending themselves or each other failed with `Maximum call stack size exceeded`
   * fix: `b: [1]` failed with an internal error
+  * fix: rules after an indented `@block` failed to parse (`foo = @block` without braces)
 
 0.6.1 / 2026-12-03
 ===================
