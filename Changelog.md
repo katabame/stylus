@@ -31,6 +31,7 @@ Unreleased
   * fix: undefined mixins called with the result of a function, e.g. `gradient(rgba(0,0,0,.5))`, removed the declarations before them and output the colors
   * fix: `@require` of CSS files within a rule was lost when followed by `if`, `for` or a mixin
   * fix: rules with many `if`, `for` and mixins were evaluated again from their start after each of them, which took quadratic time
+  * fix: an unclosed block with an interpolation (`.a { .{b} `) ran out of memory
 
 0.6.1 / 2026-12-03
 ===================
