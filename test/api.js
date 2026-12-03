@@ -77,5 +77,20 @@ describe('api', function () {
       }
       options.should.eql({ paths: ['a'], imports: [], globals: {}, functions: {} });
     });
+
+    it('of a renderer add its plugins and paths once', function () {
+      var calls = 0
+        , style = stylus('.a\n  b: c\n', { use: function (style) { ++calls; style.include('a'); } });
+      style.render();
+      style.render();
+      calls.should.equal(1);
+      style.options.paths.should.eql(['a']);
+    });
+
+    it('of a renderer start with the defined values', function () {
+      var style = stylus('push(list, 3)\n.a\n  b: list\n').define('list', [1, 2]);
+      style.render().should.contain('b: 1 2 3;');
+      style.render().should.contain('b: 1 2 3;');
+    });
   });
 });
