@@ -21,4 +21,8 @@ describe('api', function () {
       fs.rmSync(dir, { recursive: true, force: true });
     }
   });
+
+  it('thousands of blank lines', function () {
+    stylus('.a\n  b: c\n' + '\n'.repeat(20000) + '  d: e\n').render().should.contain('d: e;');
+  });
 });
