@@ -19,6 +19,7 @@ Unreleased
   * fix: nested blocks without indentation nor a space before `{` failed to parse (`expected "}", got "newline"`), and frames of `@keyframes` were dropped
   * fix: `@supports at-rule(@layer)` failed with an internal error
   * fix: Tailwind CSS: `--color-*: initial` and `a{@apply b c}` failed to parse, and `@variant` within a rule lost its selector
+  * fix: `sin()`, `cos()` and `tan()` took angles in `turn` and `grad` as radians: `sin(0.25turn)` was 0.247 instead of 1
 
 0.6.1 / 2026-12-03
 ===================
