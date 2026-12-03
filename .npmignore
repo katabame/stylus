@@ -22,4 +22,5 @@ test/
 graphics/
 
 coverage.html
+deno.lock
 CLAUDE.md
