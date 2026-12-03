@@ -24,6 +24,7 @@ Unreleased
   * fix: built-in functions failed with internal errors (`Cannot read properties of undefined`): color functions like `alpha()` and `red()` with other values report them, `slice()` accepts lists with a single value, and `basename()`, `dirname()` and `extname()` accept identifiers
   * fix: line comments ending with `and` or `or` commented out the next line: `// this and` removed the declaration below
   * fix: source maps and error messages pointed to wrong lines after comments on the line of a declaration, and after selectors, lists and hashes on several lines with blank lines or comments between them
+  * fix: variables whose value is their own name (`auto = auto`, `foo = convert('foo')`) failed with `Maximum call stack size exceeded` when used: they are the CSS keyword
 
 0.6.1 / 2026-12-03
 ===================
