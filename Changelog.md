@@ -35,6 +35,7 @@ Unreleased
   * fix: thousands of blank lines failed with `Maximum call stack size exceeded`
   * fix: internal errors of `@extend` outside of a rule, `not` and `?` without operand, blocks without selector, declarations without selector in nested media queries and `current-media()` outside of a block
   * fix: `define()` with arrow functions without parens (`x => x`) failed, default values and comments broke the names of the parameters, and rest parameters only got one argument
+  * fix: inline source maps failed when the `filename` isn't on disk, e.g. with bundlers
 
 0.6.1 / 2026-12-03
 ===================

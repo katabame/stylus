@@ -30,6 +30,13 @@ describe('api', function () {
     });
   });
 
+  it('inline source maps of files that are not on disk', function () {
+    var src = '.a\n  b: c\n'
+      , css = stylus(src, { filename: 'missing.styl', sourcemap: { inline: true } }).render()
+      , map = JSON.parse(Buffer.from(/base64,(\S+)/.exec(css)[1], 'base64').toString());
+    map.sourcesContent.should.eql([src]);
+  });
+
   it('keeps @require of CSS files followed by a mixin', function () {
     var dir = fs.mkdtempSync(join(os.tmpdir(), 'stylus-api-'));
     try {
