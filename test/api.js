@@ -100,4 +100,11 @@ describe('api', function () {
       .render(function (err) { message = err.message; });
     message.should.equal('plugin error');
   });
+
+  it('frees the keys of the entries removed from the memory cache', function () {
+    var MemoryCache = require('../lib/cache/memory')
+      , cache = new MemoryCache({ 'cache limit': 2 });
+    for (var i = 0; i < 10; i++) cache.set('key' + i, new stylus.nodes.Null);
+    Object.keys(cache._cache).length.should.equal(cache.length);
+  });
 });
