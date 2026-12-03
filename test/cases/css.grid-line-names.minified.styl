@@ -1,0 +1,6 @@
+.a{grid-template-columns:[a] 1fr[b c]minmax(0,1fr)[d]auto[e]}
+.b{grid-template:repeat(2,[a] 1fr)/[b] auto[c]}
+list = 1 2
+i = 1
+.c
+  foo: list[i] list[0]/list[i]

@@ -37,6 +37,13 @@ Unreleased
   * fix: `define()` with arrow functions without parens (`x => x`) failed, default values and comments broke the names of the parameters, and rest parameters only got one argument
   * fix: inline source maps failed when the `filename` isn't on disk, e.g. with bundlers
   * fix: `json()` reads files with a byte order mark
+  * fix: grid line names without a space before them failed to parse, as in minified CSS: `grid-template-columns:[a] 1fr[b]`
+  * fix: declarations without value broke the next one: `color: ; width: 1px` output `color` and `width: 1px` without separator. They are dropped
+  * fix: undefined block mixins (`+foo()`) output `foo()`, which broke the next declaration or rule, and the previous one with `compress`. They output nothing, like `foo()`
+  * fix: values on several lines failed to parse with tabs, when a `,` was followed by a tab or a blank line
+  * fix: `compress` output rounding errors: `.30000000000000004px` instead of `.3px`
+  * fix: rules extending themselves or each other failed with `Maximum call stack size exceeded`
+  * fix: `b: [1]` failed with an internal error
 
 0.6.1 / 2026-12-03
 ===================
