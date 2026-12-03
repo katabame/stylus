@@ -1,0 +1,9 @@
+.a [href*="?a&b"] {
+  foo: bar;
+}
+.a[href*='&'] {
+  foo: bar;
+}
+.a [title="&"] {
+  foo: bar;
+}
