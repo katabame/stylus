@@ -37,6 +37,7 @@ Unreleased
   * fix: `define()` with arrow functions without parens (`x => x`) failed, default values and comments broke the names of the parameters, and rest parameters only got one argument
   * fix: inline source maps failed when the `filename` isn't on disk, e.g. with bundlers
   * fix: `json()` reads files with a byte order mark
+  * fix: grid line names without a space before them failed to parse, as in minified CSS: `grid-template-columns:[a] 1fr[b]`
 
 0.6.1 / 2026-12-03
 ===================

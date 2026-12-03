@@ -1,0 +1,9 @@
+.a {
+  grid-template-columns: [a] 1fr [b c] minmax(0, 1fr) [d] auto [e];
+}
+.b {
+  grid-template: repeat(2, [a] 1fr)/[b] auto [c];
+}
+.c {
+  foo: 2 1/2;
+}
