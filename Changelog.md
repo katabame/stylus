@@ -1,3 +1,7 @@
+Unreleased
+===================
+  * fix: minified nested CSS failed to parse (`unexpected "eos"`) when a rule starting with `&` follows another one: `.a{&:hover{b:c}&:focus{d:e}}`. Libraries such as daisyUI can be compiled
+
 0.6.1 / 2026-12-03
 ===================
   * fix: units of CSS Values 4 (`cqi`, `cqw`... `lh`, `rlh`, `cap`, `ic`, `rex`, `rch`, `rcap`, `ric`, `Q`) after a parenthesized expression were output with a space: `(n)cqi` was `3 cqi`
