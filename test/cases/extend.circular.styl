@@ -1,0 +1,14 @@
+// itself
+.a
+  b: c
+  @extend .a
+
+// each other
+.d
+  e: f
+.g
+  h: i
+  @extend .d
+.d
+  j: k
+  @extend .g
