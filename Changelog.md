@@ -7,6 +7,7 @@ Unreleased
   * fix: `compress` removed the `;` between the declarations of an at-rule and its nested rules: `@page{margin:1cm@top-left{...}}`
   * fix: numbers in scientific notation were split: `1e5px` was output `1e 5px`
   * fix: `/` in the fallback value of `var()`, `env()` and `attr()` is a separator, as in property values: `var(--font, 12px/1.5 serif)` was computed as `8px serif`. Wrap divisions in parens: `var(--a, (n / 2))`
+  * fix: custom properties whose value is only punctuation, e.g. `--leader: .` or `--separator: /`, failed to parse or were empty
 
 0.6.1 / 2026-12-03
 ===================
