@@ -1,0 +1,7 @@
+mime = 'image/avif'
+
+.a
+  background: image-set("a.avif" type("image/avif"), "a.png" 2x type("image/png"))
+  background: -webkit-image-set(url(a.avif) type(mime) 1x)
+  // built-in function
+  foo: type("image/avif")

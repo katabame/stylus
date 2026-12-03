@@ -12,6 +12,7 @@ Unreleased
   * fix: `&` within the strings of attribute selectors was replaced with the parent selector: `[href*="?a&b"]`
   * fix: `/*! */` comments of rules with declarations were output twice, within the rule and after it
   * fix: `stylus.convertCSS()` lost the backslashes of selectors (`.sm\:flex`), output vendor-prefixed `@keyframes` as unprefixed ones, and output empty rules as invalid Stylus. Empty rules are now dropped
+  * fix: `type()` within `image-set()` was evaluated as the built-in function: `image-set("a.avif" type("image/avif"))` output `'string'` instead of the type
 
 0.6.1 / 2026-12-03
 ===================
