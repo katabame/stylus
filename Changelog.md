@@ -28,6 +28,7 @@ Unreleased
   * fix: `--watch` didn't watch files whose first compilation failed
   * fix: `--sourcemap` with `--ext` linked a source map that doesn't exist
   * fix: the command line reports missing arguments and plugins without the JavaScript stack
+  * fix: undefined mixins called with the result of a function, e.g. `gradient(rgba(0,0,0,.5))`, removed the declarations before them and output the colors
 
 0.6.1 / 2026-12-03
 ===================
