@@ -19,7 +19,7 @@
     "fast-glob": "^3.2.11",
     "https-localhost": "^4.7.1",
     "unocss": "^0.52.7",
-    "unplugin-vue-components": "^0.25.0",
+    "unplugin-vue-components": "^32.1.0",
     "vite-plugin-pwa": "^0.12.0",
     "vitepress": "^1.0.0-alpha.1",
     "workbox-window": "^6.5.3"
