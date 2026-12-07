@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "vitepress --port 3333 --open",
     "build": "vitepress build",
-    "serve": "vitepress serve"
+    "serve": "vitepress serve",
+    "deploy": "wrangler deploy"
   },
   "dependencies": {
     "vue": "^3.5.47"
@@ -17,6 +18,7 @@
     "magicast": "^0.5.5",
     "unocss": "^66.13.1",
     "unplugin-vue-components": "^32.1.0",
-    "vitepress": "^1.6.4"
+    "vitepress": "^1.6.4",
+    "wrangler": "^4.171.0"
   }
 }
