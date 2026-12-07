@@ -15,7 +15,7 @@
     "forceConsistentCasingInFileNames": true,
     "types": [
       "vite/client",
-      "vite-plugin-pwa/client",
+      "@unplugin-pwa/core/client",
       "vitepress"
     ],
     "paths": {

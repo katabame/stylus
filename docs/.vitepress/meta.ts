@@ -19,10 +19,6 @@ export const github = 'https://github.com/katabame/stylus'
 export const releases = 'https://github.com/katabame/stylus/releases'
 export const contributing = 'https://github.com/katabame/stylus/blob/main/Contributing.md'
 
-/* Avatar/Image/Sponsors servers */
-export const preconnectLinks = [googleapis, gstatic]
-export const preconnectHomeLinks = [googleapis, gstatic]
-
 /* PWA runtime caching urlPattern regular expressions */
 export const pwaFontsRegex = new RegExp(`^${googleapis}/.*`, 'i')
 export const pwaFontStylesRegex = new RegExp(`^${gstatic}/.*`, 'i')

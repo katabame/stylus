@@ -1,17 +1,25 @@
+import { fileURLToPath } from 'url'
+import fg from 'fast-glob'
 import { defineConfig } from 'vitepress'
+import { withPwa } from '@vite-pwa/vitepress'
 import { version } from '../../package.json'
 import {
   contributing,
   font,
   github,
+  googleapis,
+  gstatic,
   ogImage,
   ogUrl,
+  pwaFontStylesRegex,
+  pwaFontsRegex,
   releases,
   stylusDescription,
   stylusName,
+  stylusShortName,
 } from './meta'
 
-export default defineConfig({
+export default withPwa(defineConfig({
   lang: 'en-US',
   title: stylusName,
   description: stylusDescription,
@@ -29,18 +37,11 @@ export default defineConfig({
     ['meta', { name: 'twitter:description', content: stylusDescription }],
     ['meta', { name: 'twitter:image', content: ogImage }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
+    ['link', { rel: 'preconnect', href: googleapis }],
+    ['link', { rel: 'preconnect', href: gstatic, crossorigin: '' }],
     ['link', { href: font, rel: 'stylesheet' }],
     ['link', { rel: 'mask-icon', href: '/logo.svg', color: '#ffffff' }],
     ['link', { rel: 'apple-touch-icon', href: '/stylus.png', sizes: '180x180' }],
-    [
-      'script',
-      { async: 'true', src: 'https://www.googletagmanager.com/gtag/js?id=G-ZWB0JH7RJV' }
-    ],
-    [
-      'script',
-      {},
-      "window.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\ngtag('js', new Date());\ngtag('config', 'G-ZWB0JH7RJV');"
-    ]
   ],
   lastUpdated: true,
   locales: {
@@ -65,12 +66,7 @@ export default defineConfig({
     },
 
     search: {
-      provider: 'algolia',
-      options: {
-        appId: 'O7LII3IXQM',
-        apiKey: '141079ddcec4eb7078fa8873bea53a03',
-        indexName: 'stylus-lang',
-      },
+      provider: 'local',
     },
 
     socialLinks: [
@@ -268,4 +264,66 @@ export default defineConfig({
       ],
     },
   },
-})
+  pwa: {
+    registerType: 'autoUpdate',
+    // unknown pages show the 404 page, not the home page
+    experimental: { includeAllowlist: true },
+    // the icons are already in includeAssets
+    includeManifestIcons: false,
+    // include all static assets under public/
+    includeAssets: fg.sync('**/*.{png,svg,ico,txt}', { cwd: fileURLToPath(new URL('../public', import.meta.url)) }),
+    manifest: {
+      id: '/',
+      name: stylusName,
+      short_name: stylusShortName,
+      description: stylusDescription,
+      theme_color: '#ffffff',
+      icons: [
+        {
+          src: 'stylus.png',
+          sizes: '192x192',
+          type: 'image/png',
+        },
+        {
+          src: 'logo.svg',
+          sizes: '165x165',
+          type: 'image/svg',
+          purpose: 'any maskable',
+        },
+      ],
+    },
+    generateSW: {
+      navigateFallbackDenylist: [/^\/new$/],
+      runtimeCaching: [
+        {
+          urlPattern: pwaFontsRegex,
+          handler: 'CacheFirst',
+          options: {
+            cacheName: 'google-fonts-cache',
+            expiration: {
+              maxEntries: 10,
+              maxAgeSeconds: 60 * 60 * 24 * 365, // <== 365 days
+            },
+            cacheableResponse: {
+              statuses: [0, 200],
+            },
+          },
+        },
+        {
+          urlPattern: pwaFontStylesRegex,
+          handler: 'CacheFirst',
+          options: {
+            cacheName: 'gstatic-fonts-cache',
+            expiration: {
+              maxEntries: 10,
+              maxAgeSeconds: 60 * 60 * 24 * 365, // <== 365 days
+            },
+            cacheableResponse: {
+              statuses: [0, 200],
+            },
+          },
+        },
+      ],
+    },
+  },
+}))

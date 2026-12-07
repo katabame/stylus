@@ -7,7 +7,7 @@
   const showLoading = ref(true);
   const RUNKIT_ID = 'runkit-id';
   const CODE = `
-  const stylus = require("stylus"); 
+  const stylus = require("@katabame/stylus"); 
   const str = \`
   // your stylus code here
   body
