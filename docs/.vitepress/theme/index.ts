@@ -11,7 +11,7 @@ if (inBrowser)
   import('./pwa')
 
 export default {
-  ...Theme,
+  extends: Theme,
   Layout() {
     return h(Theme.Layout, null, {
       'home-features-after': () => h(HomePage),

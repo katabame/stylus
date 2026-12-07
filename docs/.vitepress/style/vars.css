@@ -3,24 +3,20 @@
  * -------------------------------------------------------------------------- */
 
 :root {
-  --vp-c-text-dark-3: rgb(33, 53, 71);
-  --vp-c-accent: #dab40b;
-  --vp-c-brand: #6da13f;
-  --vp-c-brand-light: #7ec242;
-  --vp-c-brand-lighter: #93d31c;
-  --vp-c-brand-dark: #668d11;
-  --vp-c-brand-darker: #52730d;
+  --vp-c-brand-1: #6da13f;
+  --vp-c-brand-2: #7ec242;
+  --vp-c-brand-3: #668d11;
+  --vp-c-brand-soft: rgba(109, 161, 63, 0.14);
   --vp-code-block-bg: #f5f5f5;
-  --vp-c-text-code: #5d6f5d;
+  --vp-code-color: #5d6f5d;
   --vp-custom-block-tip-text: rgb(18, 181, 157);
   --vp-custom-block-tip-border: rgba(18, 181, 157, 0.5);
   --vp-custom-block-tip-bg: rgba(18, 181, 157, 0.1);
 }
 
 .dark {
-  --vp-c-text-code: #c0cec0;
+  --vp-code-color: #c0cec0;
   --vp-code-block-bg: rgba(0,0,0,0.2);
-  --vp-c-text-dark-3: #ffffff;
 }
 
 /**
@@ -37,14 +33,14 @@
  * -------------------------------------------------------------------------- */
 
 :root {
-  --vp-button-brand-border: var(--vp-c-brand-light);
-  --vp-button-brand-text: var(--vp-c-text-dark-1);
-  --vp-button-brand-bg: var(--vp-c-brand);
-  --vp-button-brand-hover-border: var(--vp-c-brand-light);
-  --vp-button-brand-hover-text: var(--vp-c-text-dark-1);
-  --vp-button-brand-hover-bg: var(--vp-c-brand-light);
-  --vp-button-brand-active-border: var(--vp-c-brand-light);
-  --vp-button-brand-active-text: var(--vp-c-text-dark-1);
+  --vp-button-brand-border: var(--vp-c-brand-2);
+  --vp-button-brand-text: var(--vp-c-white);
+  --vp-button-brand-bg: var(--vp-c-brand-1);
+  --vp-button-brand-hover-border: var(--vp-c-brand-2);
+  --vp-button-brand-hover-text: var(--vp-c-white);
+  --vp-button-brand-hover-bg: var(--vp-c-brand-2);
+  --vp-button-brand-active-border: var(--vp-c-brand-2);
+  --vp-button-brand-active-text: var(--vp-c-white);
   --vp-button-brand-active-bg: var(--vp-button-brand-bg);
 }
 
@@ -85,5 +81,5 @@
  * -------------------------------------------------------------------------- */
 
 .DocSearch {
-  --docsearch-primary-color: var(--vp-c-brand) !important;
+  --docsearch-primary-color: var(--vp-c-brand-1) !important;
 }

@@ -1,4 +1,5 @@
 import fs from 'fs'
+import { fileURLToPath } from 'url'
 import type { Plugin } from 'vite'
 import { defineConfig } from 'vite'
 import Components from 'unplugin-vue-components/vite'
@@ -21,7 +22,7 @@ const PWA = VitePWA({
   outDir: '.vitepress/dist',
   registerType: 'autoUpdate',
   // include all static assets under public/
-  includeAssets: fg.sync('**/*.{png,svg,ico,txt}', { cwd: resolve(__dirname, 'public') }),
+  includeAssets: fg.sync('**/*.{png,svg,ico,txt}', { cwd: fileURLToPath(new URL('./public', import.meta.url)) }),
   manifest: {
     id: '/',
     name: stylusName,

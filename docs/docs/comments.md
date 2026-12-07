@@ -1,5 +1,4 @@
 ---
-layout: default
 permalink: docs/comments.html
 ---
 

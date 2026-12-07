@@ -43,6 +43,11 @@ export default defineConfig({
     ]
   ],
   lastUpdated: true,
+  locales: {
+    root: { label: 'English', lang: 'en-US' },
+    zh: { label: '中文', link: 'https://www.stylus-lang.cn' },
+    zhangxinxu: { label: '中文(张鑫旭)', link: 'https://www.zhangxinxu.com/jq/stylus' },
+  },
   markdown: {
     theme: {
       light: 'vitesse-light',
@@ -51,26 +56,21 @@ export default defineConfig({
   },
   themeConfig: {
     logo: '/logo.svg',
+    // the translations are other sites: link to their home page
+    i18nRouting: false,
 
     editLink: {
-      repo: 'katabame/stylus',
-      branch: 'main',
-      dir: 'docs',
+      pattern: 'https://github.com/katabame/stylus/edit/main/docs/:path',
       text: 'Suggest changes to this page',
     },
 
-    algolia: {
-      appId: 'O7LII3IXQM',
-      apiKey: '141079ddcec4eb7078fa8873bea53a03',
-      indexName: 'stylus-lang'
-    },
-
-    localeLinks: {
-      text: 'English',
-      items: [
-        { text: '中文', link: 'https://www.stylus-lang.cn' },
-        { text: '中文(张鑫旭)', link: 'https://www.zhangxinxu.com/jq/stylus' },
-      ],
+    search: {
+      provider: 'algolia',
+      options: {
+        appId: 'O7LII3IXQM',
+        apiKey: '141079ddcec4eb7078fa8873bea53a03',
+        indexName: 'stylus-lang',
+      },
     },
 
     socialLinks: [
