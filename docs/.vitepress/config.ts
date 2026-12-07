@@ -44,6 +44,11 @@ export default withPwa(defineConfig({
     ['link', { rel: 'apple-touch-icon', href: '/stylus.png', sizes: '180x180' }],
   ],
   lastUpdated: true,
+  // links without .html, as Cloudflare serves the pages
+  cleanUrls: true,
+  sitemap: {
+    hostname: ogUrl,
+  },
   locales: {
     root: { label: 'English', lang: 'en-US' },
     zh: { label: '中文', link: 'https://www.stylus-lang.cn' },

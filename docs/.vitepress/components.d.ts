@@ -11,7 +11,6 @@ export {}
 /* prettier-ignore */
 declare module 'vue' {
   export interface GlobalComponents {
-    HomePage: typeof import('./components/HomePage.vue')['default']
     Runkit: typeof import('./components/Runkit.vue')['default']
   }
 }
