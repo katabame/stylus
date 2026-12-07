@@ -35,7 +35,7 @@
   "dependencies": {
     "@adobe/css-tools": "^5.0.0",
     "debug": "^4.3.2",
-    "glob": "^14.0.6",
+    "glob": "^15.0.0",
     "sax": "~1.4.1",
     "source-map": "^0.7.3"
   },
