@@ -16,6 +16,7 @@
     "@vite-pwa/vitepress": "^2.0.6",
     "fast-glob": "^3.3.3",
     "magicast": "^0.5.5",
+    "rolldown": "^1.4.0",
     "unocss": "^66.13.1",
     "unplugin-vue-components": "^32.1.0",
     "vitepress": "^1.6.4",
