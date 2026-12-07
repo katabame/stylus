@@ -1,5 +1,4 @@
 ---
-layout: default
 permalink: docs/executable.html
 ---
 

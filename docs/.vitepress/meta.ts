@@ -11,17 +11,13 @@ export const gstatic = 'https://fonts.gstatic.com'
 export const font = `${googleapis}/css2?family=Readex+Pro:wght@200;400;600&display=swap`
 
 /* vitepress head */
-export const ogUrl = 'https://www.stylus-lang.com/'
+export const ogUrl = 'https://stylus.kataba.me/'
 export const ogImage = `${ogUrl}og.png`
 
 /* GitHub and social links */
 export const github = 'https://github.com/katabame/stylus'
 export const releases = 'https://github.com/katabame/stylus/releases'
 export const contributing = 'https://github.com/katabame/stylus/blob/main/Contributing.md'
-
-/* Avatar/Image/Sponsors servers */
-export const preconnectLinks = [googleapis, gstatic]
-export const preconnectHomeLinks = [googleapis, gstatic]
 
 /* PWA runtime caching urlPattern regular expressions */
 export const pwaFontsRegex = new RegExp(`^${googleapis}/.*`, 'i')
