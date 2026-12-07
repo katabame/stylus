@@ -16,10 +16,12 @@ var fs = require('fs')
 
 /**
  * Exit quietly when the output is closed early, e.g. `stylus -p a.styl | head`.
+ * On macOS, the output of a child process of Node.js is a socket, which
+ * reports `ENOTCONN`.
  */
 
 process.stdout.on('error', function (err) {
-  if ('EPIPE' == err.code || 'EOF' == err.code) process.exit(0);
+  if (~['EPIPE', 'EOF', 'ENOTCONN'].indexOf(err.code)) process.exit(0);
   throw err;
 });
 

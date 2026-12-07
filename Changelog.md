@@ -1,3 +1,7 @@
+Unreleased
+===================
+  * fix: `stylus -p` failed with `write ENOTCONN` on macOS when its output was closed early by the process that started it, e.g. an editor or a build tool
+
 0.7.0 / 2026-12-03
 ===================
   * fix: minified nested CSS failed to parse (`unexpected "eos"`) when a rule starting with `&` follows another one: `.a{&:hover{b:c}&:focus{d:e}}`. Libraries such as daisyUI can be compiled

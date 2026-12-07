@@ -50,6 +50,29 @@ describe('cli', function () {
     });
   });
 
+  it('exits quietly when the output is a socket closed early', function () {
+    // as on macOS, where the output of a child process is a socket: the
+    // error is simulated, as Linux and Windows report other errors
+    var preload = join(dir, 'enotconn.js');
+    // the first write fails, once the CLI has started
+    fs.writeFileSync(preload, 'var write = process.stdout.write;\n'
+      + 'process.stdout.write = function () {\n'
+      + '  process.stdout.write = write;\n'
+      + '  var err = new Error("write ENOTCONN");\n'
+      + '  err.code = "ENOTCONN";\n'
+      + '  process.nextTick(function () { process.stdout.emit("error", err); });\n'
+      + '  return true;\n'
+      + '};\n');
+    fs.writeFileSync(join(dir, 'a.styl'), '.a\n  color: red\n');
+    var res = spawnSync(process.execPath, [bin, '-p', 'a.styl'], {
+      cwd: dir,
+      encoding: 'utf8',
+      env: Object.assign({}, process.env, { NODE_OPTIONS: '--require ' + JSON.stringify(preload) })
+    });
+    res.stderr.should.equal('');
+    res.status.should.equal(0);
+  });
+
   it('reports Stylus errors without the JavaScript stack', function () {
     var res = stylus([], '.a\n  b: (\n');
     res.status.should.equal(1);
